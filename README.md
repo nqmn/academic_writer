@@ -43,7 +43,7 @@ flowchart TD
     D --> I["Section, style and discipline modules"]
     E --> J["Article analysis, comparison and gap validation"]
     F --> K["Review method and compliance gates"]
-    G --> L["Dataset, technique and mapping guidance"]
+    G --> L["Dataset, metadata, reproducibility and compliance gates"]
     H --> M["Diagnosis and response workflows"]
     I --> N["Quality and self-review controls"]
     J --> N
@@ -99,7 +99,7 @@ flowchart TD
   <tr>
     <td valign="top">
       <b>🎯 Quality Governance</b><br />
-      <sub>Q1 WoS readiness as the default quality target, supported by self-review, gap validation and discipline-aware standards.</sub>
+      <sub>Q1 WoS readiness, universal task controls, specialist methodology gates, evidence provenance and final self-review.</sub>
     </td>
     <td valign="top">
       <b>🧹 Academic Style Controls</b><br />
