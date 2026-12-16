@@ -114,7 +114,7 @@ The recommended usage is:
 
 - natural-language prompting
 - explicit skill invocation such as `Use $academic-writer.` when installing from the repository root
-- explicit skill invocation such as `Use $scholarly-research-writing-review.` when using the packaged artifact under [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/)
+- explicit skill invocation such as `Use $academic-writer.` when using the packaged artifact under [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/)
 
 The repository also defines optional `open-*` routing labels, but these should be treated as text conventions rather than guaranteed native Codex commands.
 
@@ -151,7 +151,7 @@ Any agent harness can use the skill directly because the runtime artifact is `SK
 
 ### Packaged skill artifact
 
-The packaged variant remains available at [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/). Use that folder when a harness expects a self-contained skill with a bundled `references/` tree.
+The self-contained Agent Skill package remains available at [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/). Its skill identifier and display name are `academic-writer` / `Academic Writer`; the historical folder name is retained to avoid breaking existing repository links.
 
 ## Usage
 
@@ -159,7 +159,7 @@ The packaged variant remains available at [`packages/scholarly-research-writing-
 
 The root install is invoked as `$academic-writer`.
 
-The packaged artifact is invoked as `$scholarly-research-writing-review`.
+The packaged artifact is invoked as `$academic-writer`.
 
 Both entry points describe the same academic-writing brain. The difference is packaging:
 
@@ -247,9 +247,9 @@ For a shorter routing summary, see:
 
 - [`AUTO_ROUTING_RULES.md`](AUTO_ROUTING_RULES.md)
 
-## Codex skill package
+## Self-contained Agent Skill package
 
-This repository includes a packaged Codex skill at:
+This repository includes a self-contained Agent Skill package at:
 
 - [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/)
 
@@ -267,14 +267,14 @@ The bundled `references/` tree should be treated as generated package content. T
 
 For systematic-review work, the skill is intended to rely on bundled Markdown/YAML source notes rather than bundled PDFs.
 
-The skill has been validated with the Codex skill validator.
+The package includes a build/preflight script. Run it before uploading so the references are synchronised and the ZIP has the required skill files at its root.
 
 ## Recommended usage examples
 
 ### Section drafting
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Write an Introduction for an Elsevier article in engineering.
 Topic: explainable AI for medical image diagnosis.
 Use British English.
@@ -283,35 +283,35 @@ Use British English.
 ### Manuscript diagnosis
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Review my draft and tell me whether it is Q1-ready. Identify the biggest weaknesses and what I should fix first.
 ```
 
 ### Single-paper analysis
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Extract the key contributions, methods, metrics, and limitations from this paper.
 ```
 
 ### Multi-paper synthesis
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Compare these eight papers and write a thematic literature review with a research gap section.
 ```
 
 ### Systematic review protocol
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Design an SLR protocol on explainable AI for medical image diagnosis using Kitchenham and PRISMA.
 ```
 
 ### Bibliometric study design
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Use this Web of Science `savedrecs.txt` export on explainable AI for medical vision and design a bibliometric analysis with performance analysis, co-citation analysis, bibliographic coupling, and keyword co-occurrence mapping.
 ```
 
@@ -327,7 +327,7 @@ One useful way to test the system is to ask it to combine:
 Example test prompt:
 
 ```text
-Use $scholarly-research-writing-review.
+Use $academic-writer.
 Design a systematic literature review protocol on explainable AI for medical image diagnosis.
 Use Kitchenham, SEGRESS, and PRISMA principles.
 Write the opening background and gap framing in a style informed by Academic Phrasebank.
@@ -401,3 +401,14 @@ See [`TEST_CASES.md`](TEST_CASES.md) for the full dry-run confidence case and ex
 - The phrasebank content is **content-neutral** and should be adapted rather than copied mechanically.
 - Several files in [`notes/`](notes/) are derived from the explanatory sections of the source PDF rather than the phrase lists themselves.
 - British spelling is the default in the manifest because the source PDF uses British English, but this can be changed per task.
+
+
+## Build a ChatGPT upload ZIP
+
+The packaged skill is prepared as a self-contained Agent Skill. Build an upload archive from the repository root with:
+
+```powershell
+.\\scripts\\build-chatgpt-skill.ps1
+```
+
+The script synchronises the bundled references, checks the required skill entry files and core methodology references, and writes `dist/academic-writer.zip`. The ZIP contains `SKILL.md`, `agents/openai.yaml`, and `references/` at its root. Upload that ZIP through the Skills interface when Skills upload is available in your ChatGPT workspace. The same package can also be used by compatible Agent Skills runtimes.

@@ -203,6 +203,11 @@ Triggers:
 Load:
 
 - `methodology/slr_kitchenham.md`
+- `methodology/slr_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- relevant local Kitchenham, PRISMA, and SEGRESS notes
+
+The compliance-gates module must be used to distinguish planned from executed and verified work. Never invent search counts, screening decisions, exclusion reasons, quality scores, extracted findings, or PRISMA flow numbers.
 
 ### Bibliometric analysis layer
 
