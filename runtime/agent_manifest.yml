@@ -15,6 +15,21 @@ module_groups:
   standards:
     - standards/q1_wos_readiness.md
     - standards/self_review_protocol.md
+    - standards/module_compliance_framework.md
+    - standards/writing_quality_gates.md
+  compliance_gates:
+    - standards/module_compliance_framework.md
+    - standards/writing_quality_gates.md
+    - methodology/slr_compliance_gates.md
+    - methodology/bibliometric_compliance_gates.md
+    - methodology/gap_validation.md
+    - methodology/theoretical_framework_compliance_gates.md
+    - workflows/literature_synthesis_compliance_gates.md
+    - workflows/research_article_analysis_compliance_gates.md
+    - workflows/manuscript_diagnosis_compliance_gates.md
+    - reviewer_response/compliance_gates.md
+  phrase_protocols:
+    - phrases/phrasebank_usage_protocol.md
   styles:
     - styles/ieee.md
     - styles/elsevier.md
@@ -46,6 +61,9 @@ module_groups:
     - phrases/writing_about_the_past.yml
     - phrases/presentation.yml
     - phrases/reviewer_response.yml
+    - phrases/theoretical_framework.yml
+  phrase_protocols:
+    - phrases/phrasebank_usage_protocol.md
   rhetorical_moves:
     - rhetorical_moves/cars_model.md
     - rhetorical_moves/gap_identification.md
@@ -63,15 +81,21 @@ module_groups:
     - reviewer_response/major_revision.md
     - reviewer_response/rebuttal_patterns.md
     - reviewer_response/reviewer_tone.md
+    - reviewer_response/compliance_gates.md
   workflows:
     - workflows/research_article_analyzer.md
     - workflows/literature_synthesizer.md
     - workflows/manuscript_diagnosis.md
+    - workflows/q1_paper_structure.md
   methodology:
     - methodology/slr_kitchenham.md
     - methodology/slr_compliance_gates.md
     - methodology/bibliometric_analysis.md
+    - methodology/bibliometric_compliance_gates.md
     - methodology/gap_validation.md
+    - methodology/theoretical_framework.md
+    - methodology/theoretical_framework_compliance_gates.md
+    - methodology/source_manifest.yml
   disciplines:
     - disciplines/engineering.md
     - disciplines/medicine.md
@@ -91,33 +115,43 @@ routing_defaults:
   apply_q1_wos_standard_by_default: true
   apply_self_review_by_default: true
   validate_gap_claims_by_default: true
+  apply_module_compliance_framework_by_default: true
+  require_specialist_gate_for_routed_workflows: true
 selection_rules:
   introduction:
     required_modules:
+      - standards/writing_quality_gates.md
+      - methodology/gap_validation.md
       - phrases/introduction.yml
       - rhetorical_moves/cars_model.md
   literature_review:
     required_modules:
+      - standards/writing_quality_gates.md
+      - workflows/literature_synthesis_compliance_gates.md
       - phrases/literature_review.yml
       - phrases/critical_language.yml
       - phrases/comparison.yml
       - methodology/gap_validation.md
   methods:
     required_modules:
+      - standards/writing_quality_gates.md
       - phrases/methods.yml
       - rhetorical_moves/methodological_justification.md
   results:
     required_modules:
+      - standards/writing_quality_gates.md
       - phrases/results.yml
       - phrases/trends.yml
       - phrases/quantities.yml
   discussion:
     required_modules:
+      - standards/writing_quality_gates.md
       - phrases/discussion.yml
       - phrases/cautious_language.yml
       - phrases/comparison.yml
   conclusion:
     required_modules:
+      - standards/writing_quality_gates.md
       - phrases/conclusion.yml
       - rhetorical_moves/contribution_framing.md
 special_modes:
@@ -126,27 +160,40 @@ special_modes:
       - notes/presentation_style.md
   reviewer_response:
     additional_modules:
+      - reviewer_response/compliance_gates.md
       - reviewer_response/minor_revision.md
       - reviewer_response/major_revision.md
       - reviewer_response/rebuttal_patterns.md
       - reviewer_response/reviewer_tone.md
   diagnosis:
     additional_modules:
+      - workflows/manuscript_diagnosis_compliance_gates.md
       - workflows/manuscript_diagnosis.md
   single_paper_analysis:
     additional_modules:
+      - workflows/research_article_analysis_compliance_gates.md
       - workflows/research_article_analyzer.md
   literature_synthesis:
     additional_modules:
+      - workflows/literature_synthesis_compliance_gates.md
       - workflows/literature_synthesizer.md
   systematic_review:
     additional_modules:
+      - standards/module_compliance_framework.md
+      - methodology/slr_compliance_gates.md
       - workflows/literature_synthesizer.md
       - methodology/slr_kitchenham.md
   bibliometric_analysis:
     additional_modules:
+      - standards/module_compliance_framework.md
+      - methodology/bibliometric_compliance_gates.md
       - workflows/literature_synthesizer.md
       - methodology/bibliometric_analysis.md
+  theoretical_framework:
+    additional_modules:
+      - methodology/theoretical_framework.md
+      - methodology/theoretical_framework_compliance_gates.md
+      - methodology/gap_validation.md
   rough_draft:
     relaxed_modules:
       - standards/q1_wos_readiness.md

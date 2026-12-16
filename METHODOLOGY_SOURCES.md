@@ -17,6 +17,15 @@ Primary rule:
 
 ## Core local methodology notes
 
+- [Bibliometric Compliance Gates](methodology/bibliometric_compliance_gates.md)
+  - execution-state, provenance, metadata, parameter, reproducibility, and reporting acceptance checks
+- [SLR Compliance Gates](methodology/slr_compliance_gates.md)
+  - review-stage evidence provenance, execution state, screening, extraction, synthesis, and reporting checks
+- [Theoretical Framework Compliance Gates](methodology/theoretical_framework_compliance_gates.md)
+  - framework fit, construct relationships, study alignment, and contribution checks
+- [Gap Validation](methodology/gap_validation.md)
+  - evidence-based gap classification, problematization, and novelty checks
+
 - [`methodology/source_notes/donthu_bibliometric_2021.md`](methodology/source_notes/donthu_bibliometric_2021.md)
   - core bibliometric-methodology and technique-selection guidance
 - [`methodology/source_notes/ozturk_bibliometric_design_2024.md`](methodology/source_notes/ozturk_bibliometric_design_2024.md)
@@ -44,6 +53,7 @@ Primary rule:
 ## Role split
 
 - Donthu et al. 2021: core bibliometric methodology and technique choice
+- Bibliometric Compliance Gates: acceptance controls for dataset provenance, metadata sufficiency, analysis execution, interpretation, and reporting
 - Ozturk et al. 2024: bibliometric research-design and transparency logic
 - Passas 2024: compact operational steps and software-oriented workflow
 - Kitchenham: review-process design

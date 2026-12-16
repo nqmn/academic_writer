@@ -2,10 +2,15 @@ default_policy:
   use_local_methodology_notes_first: true
   web_search_required: false
   notes: >
-    For SLR, SMS, tertiary-study, PRISMA, SEGRESS, theoretical framework, and
-    theory-development tasks, use the local Markdown source notes in this
+    For SLR, SMS, tertiary-study, PRISMA, SEGRESS, bibliometric, theoretical-framework,
+    and theory-development tasks, use the local Markdown source notes in this
     directory before considering any web lookup. These notes were distilled
     from user-provided local PDFs.
+
+bibliometric_source_priority:
+  - donthu_bibliometric_2021
+  - ozturk_bibliometric_design_2024
+  - passas_bibliometric_steps_2024
 
 source_priority:
   - segress
@@ -166,3 +171,43 @@ sources:
     notes:
       - "Use when the user needs a structured approach to organising literature review content."
       - "Concept columns in the matrix become section headings in the written review."
+
+
+  donthu_bibliometric_2021:
+    type: bibliometric_methodology_guideline
+    basis_files:
+      - local_pdf: "Donthu et al. - 2021 - How to conduct a bibliometric analysis An overview and guidelines.pdf"
+    local_notes:
+      - "source_notes/donthu_bibliometric_2021.md"
+    use_for:
+      - deciding when bibliometric analysis is appropriate
+      - selecting performance-analysis and science-mapping techniques
+      - distinguishing co-citation, bibliographic coupling, co-word, and co-authorship analysis
+      - structuring a defensible bibliometric workflow
+    notes:
+      - "Use as the core bibliometric-methodology source."
+
+  ozturk_bibliometric_design_2024:
+    type: bibliometric_research_design_guideline
+    basis_files:
+      - local_pdf: "s11846-024-00738-0.pdf"
+    local_notes:
+      - "source_notes/ozturk_bibliometric_design_2024.md"
+    use_for:
+      - aligning research aims, questions, data collection, techniques, and reporting
+      - database selection and transparent search/filtering logic
+      - research-design justification and replicability
+    notes:
+      - "Use to strengthen research-design transparency and technique-to-question fit."
+
+  passas_bibliometric_steps_2024:
+    type: bibliometric_operational_guideline
+    basis_files:
+      - local_pdf: "encyclopedia-04-00065-v4.pdf"
+    local_notes:
+      - "source_notes/passas_bibliometric_steps_2024.md"
+    use_for:
+      - operational sequencing of cleaning, analysis, visualization, and interpretation
+      - pragmatic software and workflow planning
+    notes:
+      - "Use as an operational companion to Donthu and Ozturk, not as a substitute for their methodological rationale."
