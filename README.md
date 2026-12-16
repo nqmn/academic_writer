@@ -1,414 +1,448 @@
-# Scholarly Research Writing and Review Agent System
+<div align="center">
 
-A modular academic writing, literature analysis, synthesis, and review system built around:
+# Academic Writer
 
-- the **Academic Phrasebank** as a phraseological and rhetorical foundation
-- **Q1 WoS readiness** as the default quality bar
-- **systematic review methodology** for SLR/SMS/tertiary-study work
-- **bibliometric-analysis methodology** for science mapping and field-structure studies
-- **anti-AI writing controls** for cleaner, less formulaic prose
-- **diagnostic and synthesis workflows** for real research use
+**A task-first scholarly writing, literature synthesis, and manuscript-review system for research workflows.**
 
-## Attribution and foundations
+Route natural-language requests to the right writing, research, review, and methodology modules. Develop manuscripts, examine evidence, validate research gaps, plan systematic reviews, and prepare bibliometric studies with explicit quality and evidence controls.
 
-This repository is a derivative academic-agent framework built on and inspired by several established sources and traditions.
+<p>
+  <img src="https://img.shields.io/badge/Agent_Skill-academic--writer-412991?style=for-the-badge" alt="Academic Writer Agent Skill" />
+  <img src="https://img.shields.io/badge/Quality-Q1_WoS_Readiness-1F4D3A?style=for-the-badge" alt="Q1 WoS readiness target" />
+  <img src="https://img.shields.io/badge/Review-Kitchenham_%7C_PRISMA_%7C_SEGRESS-0F766E?style=for-the-badge" alt="Systematic review guidance" />
+  <img src="https://img.shields.io/badge/Analysis-Bibliometrics-2563EB?style=for-the-badge" alt="Bibliometric analysis" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-64748B?style=for-the-badge&logo=apache&logoColor=white" alt="Apache 2.0 license" />
+</p>
 
-### Academic writing foundation
+<p>
+  <a href="https://github.com/nqmn/academic_writer/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
+  <a href="https://github.com/nqmn/academic_writer/tree/main/packages/scholarly-research-writing-review"><img src="https://img.shields.io/badge/Packaged_Skill-View_Package-475569?style=for-the-badge&logo=github&logoColor=white" alt="View packaged skill" /></a>
+</p>
 
-- **Academic Phrasebank (2023 Enhanced Edition)** by **Dr John Morley**
-- Used here as the primary phraseological and rhetorical foundation for section-level academic writing support
-- The Phrasebank remains the core source for many of the communicative functions, section patterns, and phrase libraries represented in this system
+[Features](#key-features) · [Workflows](#research-and-writing-workflows) · [Installation](#installation) · [Architecture](#system-architecture) · [Methodology](#systematic-review-compliance) · [Documentation](#documentation)
 
-### Systematic review foundation
+<sub>Natural-language first · Modular methodology · Explicit evidence provenance · Human-reviewed scholarship</sub>
 
-- **Kitchenham & Charters, Guidelines for Performing Systematic Literature Reviews in Software Engineering (EBSE-2007-01)**
-- **SEGRESS**: *Software Engineering Guidelines for REporting Secondary Studies*
-- **PRISMA 2020** and related reporting-alignment principles
+</div>
 
-These sources inform the systematic-review, mapping-study, tertiary-study, and evidence-synthesis layers in this repository.
+---
 
-### Additional anti-AI writing influence
+## Workflow Preview
 
-- The anti-AI cleanup layer is partly informed by a separate humanizer-style skill derived from public discussions of common AI-writing signals
-- That influence was adapted for formal academic use rather than copied as-is
+Academic Writer is designed to be **task-first, not module-first**. Describe the work in ordinary language; the router identifies the task and loads the relevant writing, methodology, discipline, and quality-control modules.
 
-### Important note
-
-This repository is **not** the Academic Phrasebank itself, and it should not be presented as an official Academic Phrasebank product.
-
-It is a **modular scholarly writing and review system** that:
-
-- draws on the Academic Phrasebank for rhetorical and phraseological guidance
-- draws on Kitchenham, SEGRESS, and PRISMA for evidence-synthesis methodology
-- extends those foundations into agent-oriented workflows, routing logic, quality governance, and revision support
-
-This repository is designed for Codex-style agent use, but its structure is also useful as a standalone prompt architecture or reference system.
-
-## Scope
-
-The system supports:
-
-- manuscript section drafting and revision
-- full paper outlining and structure planning
-- literature review writing
-- research-gap identification and positioning
-- single-paper analysis
-- multi-paper synthesis
-- manuscript diagnosis and upgrade planning
-- reviewer-response writing
-- SLR, SMS, and tertiary-study protocol and synthesis work
-- bibliometric study design, routing, and interpretation
-
-## Repository structure
-
-- [`AGENTS.md`](AGENTS.md): main system behavior and academic-writing specification
-- [`phrases/`](phrases/): phrase libraries by section and rhetorical function
-- [`styles/`](styles/): journal and venue overlays
-- [`rhetorical_moves/`](rhetorical_moves/): move-structure guidance
-- [`anti_ai/`](anti_ai/): cadence, anti-template, and humanization controls
-- [`reviewer_response/`](reviewer_response/): reviewer-response patterns
-- [`workflows/`](workflows/): single-paper analysis, literature synthesis, manuscript diagnosis, and paper structure templates
-- [`methodology/`](methodology/): systematic review, bibliometric-analysis, and gap-validation layers
-- [`standards/`](standards/): Q1 WoS readiness and self-review governance
-- [`runtime/`](runtime/): router, ambiguity policy, runtime prompt, and manifest
-- [`disciplines/`](disciplines/): discipline overlays
-- [`notes/`](notes/): style, spelling, and structural notes
-- [`COMMANDS.md`](COMMANDS.md): namespaced command triggers
-- [`TEST_CASES.md`](TEST_CASES.md): dry-run routing and quality tests
-- [`packages/`](packages/): installable Codex skill package artifacts
-- [`docs/`](docs/): standalone site and presentation assets
-- [`scripts/`](scripts/): local maintenance scripts such as package sync
-
-Within [`methodology/`](methodology/), the repository also includes:
-
-- [`methodology/source_manifest.yml`](methodology/source_manifest.yml): local methodology-source index
-- [`methodology/source_notes/`](methodology/source_notes/): distilled local notes derived from the user's Kitchenham, SEGRESS, PRISMA, and bibliometric-methodology PDFs
-
-## Default operating model
-
-The system is designed to be **task-first**, not **module-first**.
-
-The user should be able to give a natural request such as:
-
-```text
-Write an Introduction for an Elsevier article in engineering.
-Topic: explainable AI for medical image diagnosis.
-Use British English.
-Length: 700 words.
+```mermaid
+flowchart TD
+    A["Natural-language research request"] --> B["Task and output detection"]
+    B --> C{"Identify workflow"}
+    C --> D["Writing and revision"]
+    C --> E["Literature analysis and synthesis"]
+    C --> F["SLR / SMS / tertiary review"]
+    C --> G["Bibliometric analysis"]
+    C --> H["Manuscript diagnosis / reviewer response"]
+    D --> I["Section, style and discipline modules"]
+    E --> J["Article analysis, comparison and gap validation"]
+    F --> K["Review method and compliance gates"]
+    G --> L["Dataset, technique and mapping guidance"]
+    H --> M["Diagnosis and response workflows"]
+    I --> N["Quality and self-review controls"]
+    J --> N
+    K --> N
+    L --> N
+    M --> N
+    N --> O["Reviewed academic output"]
 ```
 
-The agent should then infer internally:
+| Workflow | Main purpose |
+| :--- | :--- |
+| **Writing & revision** | Draft or improve abstracts, introductions, literature reviews, methods, results, discussions and conclusions. |
+| **Research analysis** | Analyse individual papers, compare multiple studies, synthesise findings and validate research gaps. |
+| **Systematic reviews** | Design and support SLR, SMS and tertiary-study workflows with explicit evidence and execution tracking. |
+| **Bibliometrics** | Plan and interpret performance analysis, citation networks, co-citation, bibliographic coupling and keyword co-occurrence. |
+| **Manuscript review** | Diagnose weaknesses, assess Q1 readiness, plan revisions and prepare reviewer responses. |
 
-- the section
-- the relevant phrase modules
-- the journal style
-- the discipline overlay
-- the English variant
-- the anti-AI controls
-- the Q1 quality standard
-- the self-review and gap-validation layers where relevant
+---
 
-## Invocation style
+## Key Features
 
-The recommended usage is:
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>✍️ Scholarly Writing</b><br />
+      <sub>Section-aware drafting and revision, rhetorical move guidance, phrase libraries, journal-style overlays and discipline-specific writing support.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <b>🔎 Literature Synthesis</b><br />
+      <sub>Single-paper analysis, cross-study comparison, thematic synthesis, contradiction mapping and evidence-based research-gap validation.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>📚 Systematic Review Support</b><br />
+      <sub>SLR, SMS and tertiary-study design using relevant review methods, search provenance, screening traceability, extraction controls and reporting checks.</sub>
+    </td>
+    <td valign="top">
+      <b>📊 Bibliometric Analysis</b><br />
+      <sub>Research design for Web of Science and Scopus exports, performance analysis, science mapping and tools such as VOSviewer and Bibliometrix.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>🧭 Manuscript Diagnosis</b><br />
+      <sub>Structured assessment of contribution, novelty, theoretical grounding, methodological rigour, evidence alignment and journal readiness.</sub>
+    </td>
+    <td valign="top">
+      <b>📝 Reviewer Response</b><br />
+      <sub>Major- and minor-revision workflows, point-by-point responses, rebuttal structure and appropriate reviewer-facing tone.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>🎯 Quality Governance</b><br />
+      <sub>Q1 WoS readiness as the default quality target, supported by self-review, gap validation and discipline-aware standards.</sub>
+    </td>
+    <td valign="top">
+      <b>🧹 Academic Style Controls</b><br />
+      <sub>Cadence, rhythm, transition and humanisation checks to reduce repetitive or formulaic prose without changing the author's intended meaning.</sub>
+    </td>
+  </tr>
+</table>
 
-- natural-language prompting
-- explicit skill invocation such as `Use $academic-writer.` when installing from the repository root
-- explicit skill invocation such as `Use $academic-writer.` when using the packaged artifact under [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/)
+### Writing and review coverage
 
-The repository also defines optional `open-*` routing labels, but these should be treated as text conventions rather than guaranteed native Codex commands.
+| Area | Included guidance |
+| :--- | :--- |
+| Manuscript sections | Abstract, introduction, literature review, methods, results, discussion and conclusion |
+| Rhetorical structure | CARS model, gap identification, novelty positioning and contribution framing |
+| Journal styles | Elsevier, IEEE, ACM, Nature and humanities |
+| Discipline overlays | Engineering, medicine, social science, humanities and interdisciplinary research |
+| Review outputs | Article analysis, literature synthesis, manuscript diagnosis and reviewer responses |
+| Quality controls | Q1 WoS readiness, self-review, ambiguity policy and anti-AI writing checks |
 
-See [`COMMANDS.md`](COMMANDS.md) for the routing-label list.
+---
+
+## Research and Writing Workflows
+
+### 1. Manuscript writing and revision
+
+Academic Writer identifies the requested section and applies the relevant phrase library, rhetorical moves, journal style and discipline overlay. Phrase libraries are treated as **rhetorical resources, not text templates**.
+
+Example:
+
+```text
+Use $academic-writer.
+
+Write an Introduction for an engineering journal article.
+Topic: explainable AI for medical image diagnosis.
+Use British English and Elsevier style.
+```
+
+### 2. Literature analysis and synthesis
+
+The system supports both individual-paper analysis and synthesis across multiple sources. It should distinguish reported findings from interpretation, compare methods and assumptions, identify contradictions, and avoid asserting a research gap without supporting evidence.
+
+```text
+Use $academic-writer.
+
+Compare these papers, synthesise their methods and findings,
+identify unresolved issues, and propose a defensible research gap.
+```
+
+### 3. Manuscript diagnosis
+
+The diagnosis workflow examines contribution, novelty, literature positioning, theoretical grounding, methodological justification, results, discussion, limitations and alignment with the target journal.
+
+```text
+Use $academic-writer.
+
+Review this manuscript for Q1 WoS readiness.
+Identify the highest-impact weaknesses and prioritise the revisions.
+```
+
+### 4. Reviewer response
+
+Use the reviewer-response modules to prepare structured, evidence-based replies to major or minor revision comments. Responses should address the reviewer’s concern directly and identify the corresponding manuscript change without claiming revisions that have not been made.
+
+---
+
+## Systematic Review Compliance
+
+Systematic-review support is governed by a review-method layer and a separate compliance-gate layer. The selected method must fit the review type and research domain.
+
+| Framework | Role in the system |
+| :--- | :--- |
+| **Kitchenham** | Review-process guidance, particularly for software-engineering secondary studies. |
+| **PRISMA 2020** | Reporting completeness and transparent presentation of applicable systematic reviews; it is not, by itself, a complete review-conduct methodology. |
+| **SEGRESS** | Reporting guidance for software-engineering secondary studies. |
+| **Domain-specific guidance** | Selected where the discipline or review type requires a different method or reporting standard. |
+
+### Mandatory review gates
+
+| Gate | What must be controlled |
+| :--- | :--- |
+| 1. Review design | Review type, rationale, research questions and intended evidence |
+| 2. Protocol | Eligibility criteria, information sources, search strategy, screening and synthesis plan |
+| 3. Search provenance | Exact executed strings, databases, dates, filters, result counts and exports |
+| 4. Screening | Deduplication, title/abstract decisions, full-text decisions and exclusion reasons |
+| 5. Quality appraisal | Suitable appraisal criteria, supporting evidence and judgement rationale |
+| 6. Data extraction | Consistent extraction fields and traceability to source papers |
+| 7. Evidence synthesis | Appropriate synthesis method, convergence, divergence and uncertainty |
+| 8. Reporting audit | Reconciled counts, PRISMA/SEGRESS reporting checks and consistency of claims |
+
+### Evidence-state reporting
+
+The system distinguishes the following states:
+
+- **Designed** — a protocol, search strategy or plan has been prepared.
+- **Proposed** — an approach is recommended but has not been executed.
+- **Executed** — the stated operation was actually performed on identified records or data.
+- **Verified** — the execution record and its consistency have been checked.
+- **Pending** — required input or work is not yet available.
+- **Blocked** — the task cannot proceed reliably with the available evidence.
+- **Not applicable** — the item does not apply, with a reason.
+
+> [!IMPORTANT]
+> A protocol is not a completed systematic review. Academic Writer must not invent database searches, result counts, screening decisions, exclusion reasons, quality scores, extracted findings or PRISMA flow numbers. A web search is not equivalent to a search of Scopus, Web of Science, IEEE Xplore or another subscription database. If the required database access or export is unavailable, the relevant execution stage remains pending.
+
+### SLR protocol example
+
+```text
+Use $academic-writer.
+
+Design an SLR protocol for this research topic.
+Select an appropriate review type, formulate research questions,
+define eligibility criteria, prepare database-specific search strings,
+specify screening and quality appraisal procedures,
+and create an evidence-extraction and synthesis plan.
+Use the relevant methodology and compliance gates.
+```
+
+---
+
+## Bibliometric Analysis
+
+The bibliometric workflow aligns the research questions, dataset and analytical techniques before analysis. It distinguishes bibliometric mapping from systematic content synthesis and meta-analysis.
+
+| Technique | Main analytical purpose |
+| :--- | :--- |
+| **Performance analysis** | Publication productivity and impact |
+| **Citation analysis** | Influential publications and citation patterns |
+| **Co-citation analysis** | Intellectual foundations and shared knowledge bases |
+| **Bibliographic coupling** | Relatedness among current publications and research fronts |
+| **Co-word analysis** | Conceptual themes and topic evolution |
+| **Co-authorship analysis** | Collaboration patterns among researchers and institutions |
+
+Typical data sources and tools include Web of Science, Scopus, VOSviewer, Bibliometrix, CiteSpace and Gephi. Actual analysis requires the relevant bibliographic export or accessible dataset; the system must not imply that an analysis was executed when only a study design has been prepared.
+
+---
 
 ## Installation
 
-### Skills CLI
+### 1. Skills CLI
 
-Install with the cross-agent Skills CLI:
-
-```bash
-npx skills add nqmn/academic_writer
-```
-
-This repository is now installable directly from the repository root because the root contains:
-
-- [`SKILL.md`](SKILL.md) as the runtime artifact
-- [`agents/openai.yaml`](agents/openai.yaml) as the UI and invocation metadata
-
-Update an existing install:
+Install the repository using the Skills CLI:
 
 ```bash
 npx skills add nqmn/academic_writer
 ```
 
-If your harness refreshes installed skills in place, rerunning the same command should pull the latest repository version. If it does not, remove the old install in your local skill directory and add the repository again.
+The repository root provides the **SKILL.md** entry point and **agents/openai.yaml** interface metadata.
 
-### Claude Code plugin
+To refresh an existing installation, run the same command again. If the local harness does not update the installed copy, remove the old skill directory and reinstall it.
 
-For Claude Code or any agent harness that uses filesystem skill folders directly, install the repository in the location where that harness expects skills, or copy the root [`SKILL.md`](SKILL.md) into an existing skill folder together with the supporting repository files it references.
+### 2. ChatGPT Skill ZIP
 
-Any agent harness can use the skill directly because the runtime artifact is `SKILL.md`.
+A self-contained ChatGPT upload package is built automatically by GitHub Actions.
 
-### Packaged skill artifact
+1. Open [Build Academic Writer Skill](https://github.com/nqmn/academic_writer/actions/workflows/build-academic-writer-skill.yml).
+2. Open the latest successful workflow run.
+3. Download the **academic-writer-skill** artifact.
+4. Extract or upload the generated **academic-writer.zip** through the Skills interface available in your ChatGPT workspace.
 
-The self-contained Agent Skill package remains available at [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/). Its skill identifier and display name are `academic-writer` / `Academic Writer`; the historical folder name is retained to avoid breaking existing repository links.
+The workflow validates the package and retains its artifact for 30 days.
+
+### 3. Build locally
+
+On Windows with PowerShell:
+
+```powershell
+./scripts/build-chatgpt-skill.ps1
+```
+
+The script synchronises the bundled references, checks required files and explicit skill references, validates the ZIP structure, and writes:
+
+```text
+dist/academic-writer.zip
+```
+
+The archive contains **SKILL.md**, **agents/openai.yaml** and **references/** at its root.
+
+### 4. Claude Code and other Agent Skills runtimes
+
+The repository includes Claude Code plugin metadata in **.claude-plugin/plugin.json** and a packaged skill under **packages/scholarly-research-writing-review/**. Use the installation mechanism supported by the target runtime and retain the supporting **references/** directory alongside the packaged **SKILL.md**.
+
+---
 
 ## Usage
 
-### Overview
-
-The root install is invoked as `$academic-writer`.
-
-The packaged artifact is invoked as `$academic-writer`.
-
-Both entry points describe the same academic-writing brain. The difference is packaging:
-
-- root install uses the source repository directly
-- packaged install uses the self-contained skill artifact under `packages/`
-
-### Patterns detected
-
-The skill is designed to infer the task from normal academic requests rather than requiring rigid commands.
-
-Before:
-
-```text
-Please help me write the introduction for my paper on explainable AI in radiology. Use Elsevier style and British English.
-```
-
-After:
+Natural-language requests are the primary invocation path. Explicit skill invocation is also supported:
 
 ```text
 Use $academic-writer.
-Write an introduction for an Elsevier paper on explainable AI in radiology. Use British English.
 ```
 
-Before:
+| Task | Example request |
+| :--- | :--- |
+| Section drafting | "Write an abstract for this study using the target journal style." |
+| Literature review | "Synthesise these papers thematically and identify contradictions." |
+| Research gap | "Validate whether this proposed research gap is supported by the literature." |
+| SLR | "Design an SLR protocol and apply the systematic-review compliance gates." |
+| Bibliometrics | "Plan a bibliometric analysis using this Scopus export." |
+| Manuscript review | "Assess this paper for Q1 readiness and prioritise the major weaknesses." |
+| Reviewer response | "Prepare a point-by-point response to these reviewer comments." |
+
+Optional **open-*** labels are text-based routing conventions, not required native commands. See [COMMANDS.md](COMMANDS.md) for the supported labels.
+
+---
+
+## System Architecture
+
+Academic Writer is a modular instruction system. The root **SKILL.md** provides the agent entry point; the router selects relevant modules; specialist workflows and methodology notes govern the task; and quality controls are applied before the output is returned.
+
+```mermaid
+flowchart TB
+    subgraph ENTRY["Agent entry points"]
+        SKILL["SKILL.md"]
+        META["agents/openai.yaml"]
+        PLUGIN[".claude-plugin/plugin.json"]
+    end
+    subgraph ROUTING["Task routing"]
+        ROUTER["runtime/router.md"]
+        MANIFEST["runtime/agent_manifest.yml"]
+        AMBIG["runtime/ambiguity_policy.md"]
+    end
+    subgraph MODULES["Specialist modules"]
+        WRITING["Phrases and rhetorical moves"]
+        REVIEW["Literature and manuscript workflows"]
+        SLR["SLR / SMS methodology"]
+        BIB["Bibliometric methodology"]
+        DISC["Discipline and journal overlays"]
+    end
+    subgraph GOVERNANCE["Quality and evidence controls"]
+        Q1["Q1 WoS readiness"]
+        SELF["Self-review protocol"]
+        GATES["SLR compliance gates"]
+        ANTI["Anti-AI writing controls"]
+    end
+    SKILL --> ROUTER
+    META --> ROUTER
+    PLUGIN --> SKILL
+    ROUTER --> MANIFEST
+    ROUTER --> AMBIG
+    ROUTER --> MODULES
+    MODULES --> GOVERNANCE
+```
+
+### Key architectural principles
+
+- **Task-first routing:** users describe the task; the system infers the relevant modules.
+- **Modular design:** writing, review, methodology, discipline and style guidance are maintained separately.
+- **Evidence integrity:** planned work is not reported as executed or verified work.
+- **Quality governance:** substantial outputs receive self-review and relevant quality checks.
+- **Human responsibility:** researchers remain responsible for methodological decisions, evidence interpretation and final scholarly claims.
+
+---
+
+## Repository Structure
 
 ```text
-Can you review whether this manuscript is strong enough for a Q1 journal and tell me what is weak?
+academic_writer/
+├── SKILL.md                   # Main Agent Skill entry point
+├── AGENTS.md                  # Full academic behaviour specification
+├── agents/
+│   └── openai.yaml            # OpenAI skill interface metadata
+├── .claude-plugin/            # Claude Code plugin metadata
+├── runtime/                   # Router, prompt, ambiguity policy and manifest
+├── standards/                 # Q1 readiness and self-review controls
+├── workflows/                 # Article analysis, synthesis and diagnosis
+├── methodology/               # SLR, bibliometrics and gap validation
+│   └── source_notes/          # Local methodology reference notes
+├── phrases/                   # Section and rhetorical phrase libraries
+├── rhetorical_moves/          # CARS, gap, novelty and contribution guidance
+├── styles/                    # Journal and venue overlays
+├── disciplines/               # Discipline-specific overlays
+├── anti_ai/                   # Cadence, rhythm and humanisation controls
+├── reviewer_response/         # Rebuttal and revision workflows
+├── notes/                     # Academic style and structure notes
+├── packages/
+│   └── scholarly-research-writing-review/
+│       ├── SKILL.md           # Self-contained packaged skill
+│       ├── agents/
+│       └── references/        # Bundled runtime references
+├── scripts/                   # Package synchronisation and build scripts
+├── docs/                      # Standalone documentation site
+├── TEST_CASES.md              # Routing and quality validation cases
+├── METHODOLOGY_SOURCES.md     # Methodology source index
+└── LICENSE                    # Apache License 2.0
 ```
 
-After:
+---
 
-```text
-Use $academic-writer.
-Review this manuscript for Q1 readiness and identify the highest-impact weaknesses first.
-```
+## Documentation
 
-Before:
+| Document | Description |
+| :--- | :--- |
+| [AGENTS.md](AGENTS.md) | Main academic behaviour and writing specification |
+| [SKILL.md](SKILL.md) | Agent Skill entry point and module-routing instructions |
+| [AUTO_ROUTING_RULES.md](AUTO_ROUTING_RULES.md) | Concise natural-language routing rules |
+| [COMMANDS.md](COMMANDS.md) | Optional **open-*** routing labels |
+| [TEST_CASES.md](TEST_CASES.md) | Routing and quality validation cases |
+| [Q1 Readiness](standards/q1_wos_readiness.md) | Default manuscript quality standard |
+| [Self-review Protocol](standards/self_review_protocol.md) | Final quality-control procedure |
+| [SLR Methodology](methodology/slr_kitchenham.md) | Systematic-review process guidance |
+| [SLR Compliance Gates](methodology/slr_compliance_gates.md) | Evidence, execution and reporting controls |
+| [Bibliometric Methodology](methodology/bibliometric_analysis.md) | Bibliometric study design and analysis guidance |
+| [Methodology Sources](METHODOLOGY_SOURCES.md) | Local methodology source index |
+| [Documentation Site](docs/index.html) | Standalone project overview |
 
-```text
-I want a systematic literature review protocol on explainable AI for medical image diagnosis.
-```
+---
 
-After:
+## Attribution and Foundations
 
-```text
-Use $academic-writer.
-Design an SLR protocol on explainable AI for medical image diagnosis using Kitchenham, SEGRESS, and PRISMA principles.
-```
+Academic Writer is a derivative academic-agent framework informed by established academic-writing and research-methodology sources.
 
-Before:
+- **Academic Phrasebank (2023 Enhanced Edition)** by **Dr John Morley** — the primary phraseological and rhetorical foundation for academic writing support.
+- **Kitchenham & Charters, EBSE-2007-01** — systematic review process guidance, particularly for software engineering.
+- **PRISMA 2020** — systematic-review reporting guidance.
+- **SEGRESS** — reporting guidance for software-engineering secondary studies.
+- **Bibliometric research literature** — informs the repository's bibliometric design and analysis modules.
 
-```text
-Can you compare these papers and tell me the research gap?
-```
+The anti-AI writing-control layer is adapted for formal academic use from a separate humaniser-style approach informed by public discussions of common AI-writing signals.
 
-After:
+> Academic Writer is not the Academic Phrasebank itself and is not an official Academic Phrasebank product. Phraseological and methodological foundations are adapted into a modular agent workflow; they should not be treated as a substitute for the original sources.
 
-```text
-Use $academic-writer.
-Compare these papers, synthesize the literature, and identify the most defensible research gap.
-```
+---
 
-## Quality defaults
+## Privacy, Evidence and Research Responsibility
 
-For substantial academic outputs, the system should apply by default:
+Academic Writer is an instruction and workflow system. It does not independently guarantee access to subscription databases, execute searches in every academic index, verify every citation, or establish the truth of a research claim.
 
-- [`standards/q1_wos_readiness.md`](standards/q1_wos_readiness.md)
-- [`standards/self_review_protocol.md`](standards/self_review_protocol.md)
-- [`methodology/gap_validation.md`](methodology/gap_validation.md) where novelty or gap framing is involved
-- [`runtime/ambiguity_policy.md`](runtime/ambiguity_policy.md)
-- the anti-AI controls in [`anti_ai/`](anti_ai/)
+- Supply the relevant papers, database exports or verifiable records for evidence-based synthesis.
+- Verify references, extracted values and quotations against their original sources.
+- Record actual search strategies, dates, filters and result counts when conducting systematic reviews.
+- Keep human researchers responsible for protocol approval, eligibility decisions, quality appraisal, interpretation and final claims.
+- Follow the target journal's, institution's and funder's policies on AI assistance and disclosure.
 
-This means the phrase libraries are **not** meant to function as templates. They are rhetorical tools inside a stricter quality-governance system.
+---
 
-## Runtime entry points
+## License
 
-The main runtime files are:
+Distributed under the [Apache License 2.0](LICENSE).
 
-1. [`AGENTS.md`](AGENTS.md)
-2. [`runtime/system_prompt.md`](runtime/system_prompt.md)
-3. [`runtime/router.md`](runtime/router.md)
-4. [`runtime/agent_manifest.yml`](runtime/agent_manifest.yml)
+<div align="center">
 
-For a shorter routing summary, see:
+**Academic Writer** · Structured academic writing and evidence-aware research workflows.
 
-- [`AUTO_ROUTING_RULES.md`](AUTO_ROUTING_RULES.md)
+<sub>An independent scholarly writing and review framework. Not an official Academic Phrasebank product.</sub>
 
-## Self-contained Agent Skill package
-
-This repository includes a self-contained Agent Skill package at:
-
-- [`packages/scholarly-research-writing-review/`](packages/scholarly-research-writing-review/)
-
-The packaged skill contains:
-
-- a `SKILL.md`
-- `agents/openai.yaml`
-- a bundled `references/` tree copied from this repository
-
-The bundled `references/` tree should be treated as generated package content. To resync it after source edits, run:
-
-```powershell
-.\scripts\sync-skill-package.ps1
-```
-
-For systematic-review work, the skill is intended to rely on bundled Markdown/YAML source notes rather than bundled PDFs.
-
-The package includes a build/preflight script. Run it before uploading so the references are synchronised and the ZIP has the required skill files at its root.
-
-## Recommended usage examples
-
-### Section drafting
-
-```text
-Use $academic-writer.
-Write an Introduction for an Elsevier article in engineering.
-Topic: explainable AI for medical image diagnosis.
-Use British English.
-```
-
-### Manuscript diagnosis
-
-```text
-Use $academic-writer.
-Review my draft and tell me whether it is Q1-ready. Identify the biggest weaknesses and what I should fix first.
-```
-
-### Single-paper analysis
-
-```text
-Use $academic-writer.
-Extract the key contributions, methods, metrics, and limitations from this paper.
-```
-
-### Multi-paper synthesis
-
-```text
-Use $academic-writer.
-Compare these eight papers and write a thematic literature review with a research gap section.
-```
-
-### Systematic review protocol
-
-```text
-Use $academic-writer.
-Design an SLR protocol on explainable AI for medical image diagnosis using Kitchenham and PRISMA.
-```
-
-### Bibliometric study design
-
-```text
-Use $academic-writer.
-Use this Web of Science `savedrecs.txt` export on explainable AI for medical vision and design a bibliometric analysis with performance analysis, co-citation analysis, bibliographic coupling, and keyword co-occurrence mapping.
-```
-
-## Confidence example: how the foundations work together
-
-One useful way to test the system is to ask it to combine:
-
-- **Academic Phrasebank** for rhetorical framing
-- **Kitchenham** for SLR protocol structure
-- **SEGRESS** for secondary-study reporting discipline
-- **PRISMA** for transparent review reporting logic
-
-Example test prompt:
-
-```text
-Use $academic-writer.
-Design a systematic literature review protocol on explainable AI for medical image diagnosis.
-Use Kitchenham, SEGRESS, and PRISMA principles.
-Write the opening background and gap framing in a style informed by Academic Phrasebank.
-```
-
-What a strong response should demonstrate:
-
-- Phrasebank-style rhetorical moves in the opening
-- a clear, evidence-based research gap
-- Kitchenham-style protocol framing
-- SEGRESS/PRISMA-aware reporting discipline
-- Q1-level academic tone without formulaic AI cadence
-
-## Offline methodology sources
-
-For SLR, SMS, tertiary-study, Kitchenham, SEGRESS, PRISMA, and bibliometric-analysis tasks, the repository now keeps the methodology foundation as local Markdown/YAML notes rather than stored PDFs.
-
-Primary local source files:
-
-- [`methodology/source_manifest.yml`](methodology/source_manifest.yml)
-- [`methodology/source_notes/donthu_bibliometric_2021.md`](methodology/source_notes/donthu_bibliometric_2021.md)
-- [`methodology/source_notes/ozturk_bibliometric_design_2024.md`](methodology/source_notes/ozturk_bibliometric_design_2024.md)
-- [`methodology/source_notes/kitchenham_guidelines_core.md`](methodology/source_notes/kitchenham_guidelines_core.md)
-- [`methodology/source_notes/prisma_2020_core.md`](methodology/source_notes/prisma_2020_core.md)
-- [`methodology/source_notes/segress_core.md`](methodology/source_notes/segress_core.md)
-
-Supporting local source files:
-
-- [`methodology/source_notes/passas_bibliometric_steps_2024.md`](methodology/source_notes/passas_bibliometric_steps_2024.md)
-- [`methodology/source_notes/paul_framework_reviews_2023.md`](methodology/source_notes/paul_framework_reviews_2023.md)
-- [`methodology/source_notes/segress_supplement.md`](methodology/source_notes/segress_supplement.md)
-- [`methodology/source_notes/kitchenham_process_review_2013.md`](methodology/source_notes/kitchenham_process_review_2013.md)
-- [`methodology/source_notes/kitchenham_preliminary_2002.md`](methodology/source_notes/kitchenham_preliminary_2002.md)
-
-This is intended to reduce unnecessary web dependency. When these local notes are sufficient for the task, the agent should use them first.
-
-The Paul et al. 2023 note is especially useful when the user wants a framework-based or theory-building review rather than only a protocol-compliant review.
-
-### Source conflict resolution
-
-Where multiple sources cover the same ground, the methodology modules contain explicit tie-breaking rules rather than leaving resolution to runtime inference.
-
-**Bibliometric layer** (`methodology/bibliometric_analysis.md`): three sources are layered by role — Donthu et al. 2021 governs technique-selection rationale and scope, Ozturk et al. 2024 governs research-design transparency and fit, Passas 2024 governs operational sequencing. Where sequencing differs (Passas lists data collection before technique selection; Donthu inverts this), the module explicitly follows Donthu: choose technique first, then confirm the dataset supports it.
-
-**SLR layer** (`methodology/slr_kitchenham.md`): sources are layered temporally and by concern — Kitchenham EBSE-2007 governs protocol design, PRISMA 2020 governs reporting completeness, SEGRESS extends PRISMA for software engineering, and Kitchenham and Brereton 2013 refines search-string construction. Where the 2013 source (iterative refinement with a pilot set) appears to conflict with the 2007 protocol-first approach, the module resolves this explicitly: write the protocol first, but refine the search string iteratively using a small manual seed set before the full search is executed.
-
-Test status:
-
-- The output below is a **manual validation sample produced against this prompt**, not a placeholder template.
-- It is included to show the kind of response this system currently produces when the Phrasebank, Kitchenham, SEGRESS, and PRISMA layers are combined.
-
-Observed output excerpt:
-
-```text
-Explainable artificial intelligence has become an increasingly important area of inquiry in medical image diagnosis, particularly as deep learning systems are deployed in settings where transparency, trust, and clinical accountability are critical. A growing body of literature has examined the predictive performance of such systems; however, the extent to which existing reviews have systematically synthesized evidence on explainability methods, diagnostic contexts, and evaluation practices remains unclear. This review therefore aims to identify, assess, and synthesize the current evidence on explainable AI approaches for medical image diagnosis using a predefined protocol informed by Kitchenham-style secondary-study guidance and reported with PRISMA- and SEGRESS-aligned transparency. In doing so, the review seeks to clarify dominant methodological trends, recurring limitations, and unresolved gaps that continue to affect the interpretability and practical integration of these systems.
-```
-
-Why this counts as a meaningful test:
-
-- the first sentence uses Phrasebank-style territory establishment
-- the second sentence introduces a cautious, evidence-based gap
-- the third sentence shifts into Kitchenham-style review-purpose and protocol framing
-- PRISMA and SEGRESS are reflected in the transparency and reporting orientation
-- the prose remains formal and relatively restrained rather than sounding like generic AI uplift
-
-See [`TEST_CASES.md`](TEST_CASES.md) for the full dry-run confidence case and expected routing behavior.
-
-## Notes on source fidelity
-
-- The Academic Phrasebank remains a **source foundation**, not the whole system identity.
-- The phrasebank content is **content-neutral** and should be adapted rather than copied mechanically.
-- Several files in [`notes/`](notes/) are derived from the explanatory sections of the source PDF rather than the phrase lists themselves.
-- British spelling is the default in the manifest because the source PDF uses British English, but this can be changed per task.
-
-
-## Build a ChatGPT upload ZIP
-
-The packaged skill is prepared as a self-contained Agent Skill. Build an upload archive from the repository root with:
-
-```powershell
-.\\scripts\\build-chatgpt-skill.ps1
-```
-
-The script synchronises the bundled references, checks the required skill entry files and core methodology references, and writes `dist/academic-writer.zip`. The ZIP contains `SKILL.md`, `agents/openai.yaml`, and `references/` at its root. Upload that ZIP through the Skills interface when Skills upload is available in your ChatGPT workspace. The same package can also be used by compatible Agent Skills runtimes.
+</div>
