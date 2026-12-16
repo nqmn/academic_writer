@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "academic-writer",
+  "name": "scholarly-research-assistant",
   "description": "Q1-ready scholarly writing, literature synthesis, manuscript diagnosis, theoretical framing, systematic-review support, and bibliometric-analysis support for academic work.",
   "version": "1.0.1",
   "author": {
@@ -13,7 +13,7 @@
   "keywords": ["academic-writing", "research", "literature-review", "manuscript-review", "systematic-review", "bibliometric-analysis"],
   "skills": "./packages/",
   "interface": {
-    "displayName": "Academic Writer",
+    "displayName": "Scholarly Research Assistant",
     "shortDescription": "Q1-ready writing and review",
     "longDescription": "Academic writing, literature synthesis, manuscript diagnosis, theoretical framing, systematic-review support, and bibliometric-analysis support packaged for Claude Code.",
     "developerName": "nqmn",

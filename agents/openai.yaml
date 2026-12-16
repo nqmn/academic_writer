@@ -1,6 +1,6 @@
 interface:
-  display_name: "Academic Writer"
+  display_name: "Scholarly Research Assistant"
   short_description: "Academic writing, SLR, bibliometrics, and review"
-  default_prompt: "Use $academic-writer to draft, review, or synthesize a research manuscript at a Q1-ready standard."
+  default_prompt: "Use $scholarly-research-assistant to draft, review, or synthesize a research manuscript at a Q1-ready standard."
 policy:
   allow_implicit_invocation: true

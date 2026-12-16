@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This framework is the common control layer for every substantial Academic Writer task. It ensures that the correct specialist module is selected, the work is performed only to the level supported by available inputs, and claims about completion are backed by inspectable evidence.
+This framework is the common control layer for every substantial Scholarly Research Assistant task. It ensures that the correct specialist module is selected, the work is performed only to the level supported by available inputs, and claims about completion are backed by inspectable evidence.
 
 A compliance gate is not simply a writing checklist. It is an acceptance condition for a task or stage. A task may be well written but still fail a methodological gate because its dataset, source evidence, or execution record is missing.
 

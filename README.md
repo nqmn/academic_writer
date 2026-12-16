@@ -1,13 +1,13 @@
 <div align="center">
 
-# Academic Writer
+# Scholarly Research Assistant
 
 **A task-first scholarly writing, literature synthesis, and manuscript-review system for research workflows.**
 
 Route natural-language requests to the right writing, research, review, and methodology modules. Develop manuscripts, examine evidence, validate research gaps, plan systematic reviews, and prepare bibliometric studies with explicit quality and evidence controls.
 
 <p>
-  <img src="https://img.shields.io/badge/Agent_Skill-academic--writer-412991?style=for-the-badge" alt="Academic Writer Agent Skill" />
+  <img src="https://img.shields.io/badge/Agent_Skill-academic--writer-412991?style=for-the-badge" alt="Scholarly Research Assistant Agent Skill" />
   <img src="https://img.shields.io/badge/Quality-Q1_WoS_Readiness-1F4D3A?style=for-the-badge" alt="Q1 WoS readiness target" />
   <img src="https://img.shields.io/badge/Review-Kitchenham_%7C_PRISMA_%7C_SEGRESS-0F766E?style=for-the-badge" alt="Systematic review guidance" />
   <img src="https://img.shields.io/badge/Analysis-Bibliometrics-2563EB?style=for-the-badge" alt="Bibliometric analysis" />
@@ -15,7 +15,7 @@ Route natural-language requests to the right writing, research, review, and meth
 </p>
 
 <p>
-  <a href="https://github.com/nqmn/academic_writer/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
+  <a href="https://github.com/nqmn/academic_writer/actions/workflows/build-scholarly-research-assistant-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
   <a href="https://github.com/nqmn/academic_writer/tree/main/packages/scholarly-research-writing-review"><img src="https://img.shields.io/badge/Packaged_Skill-View_Package-475569?style=for-the-badge&logo=github&logoColor=white" alt="View packaged skill" /></a>
 </p>
 
@@ -29,7 +29,7 @@ Route natural-language requests to the right writing, research, review, and meth
 
 ## Workflow Preview
 
-Academic Writer is designed to be **task-first, not module-first**. Describe the work in ordinary language; the router identifies the task and loads the relevant writing, methodology, discipline, and quality-control modules.
+Scholarly Research Assistant is designed to be **task-first, not module-first**. Describe the work in ordinary language; the router identifies the task and loads the relevant writing, methodology, discipline, and quality-control modules.
 
 ```mermaid
 flowchart TD
@@ -125,12 +125,12 @@ flowchart TD
 
 ### 1. Manuscript writing and revision
 
-Academic Writer identifies the requested section and applies the relevant phrase library, rhetorical moves, journal style and discipline overlay. Phrase libraries are treated as **rhetorical resources, not text templates**.
+Scholarly Research Assistant identifies the requested section and applies the relevant phrase library, rhetorical moves, journal style and discipline overlay. Phrase libraries are treated as **rhetorical resources, not text templates**.
 
 Example:
 
 ```text
-Use $academic-writer.
+Use $scholarly-research-assistant.
 
 Write an Introduction for an engineering journal article.
 Topic: explainable AI for medical image diagnosis.
@@ -142,7 +142,7 @@ Use British English and Elsevier style.
 The system supports both individual-paper analysis and synthesis across multiple sources. It should distinguish reported findings from interpretation, compare methods and assumptions, identify contradictions, and avoid asserting a research gap without supporting evidence.
 
 ```text
-Use $academic-writer.
+Use $scholarly-research-assistant.
 
 Compare these papers, synthesise their methods and findings,
 identify unresolved issues, and propose a defensible research gap.
@@ -153,7 +153,7 @@ identify unresolved issues, and propose a defensible research gap.
 The diagnosis workflow examines contribution, novelty, literature positioning, theoretical grounding, methodological justification, results, discussion, limitations and alignment with the target journal.
 
 ```text
-Use $academic-writer.
+Use $scholarly-research-assistant.
 
 Review this manuscript for Q1 WoS readiness.
 Identify the highest-impact weaknesses and prioritise the revisions.
@@ -202,12 +202,12 @@ The system distinguishes the following states:
 - **Not applicable** — the item does not apply, with a reason.
 
 > [!IMPORTANT]
-> A protocol is not a completed systematic review. Academic Writer must not invent database searches, result counts, screening decisions, exclusion reasons, quality scores, extracted findings or PRISMA flow numbers. A web search is not equivalent to a search of Scopus, Web of Science, IEEE Xplore or another subscription database. If the required database access or export is unavailable, the relevant execution stage remains pending.
+> A protocol is not a completed systematic review. Scholarly Research Assistant must not invent database searches, result counts, screening decisions, exclusion reasons, quality scores, extracted findings or PRISMA flow numbers. A web search is not equivalent to a search of Scopus, Web of Science, IEEE Xplore or another subscription database. If the required database access or export is unavailable, the relevant execution stage remains pending.
 
 ### SLR protocol example
 
 ```text
-Use $academic-writer.
+Use $scholarly-research-assistant.
 
 Design an SLR protocol for this research topic.
 Select an appropriate review type, formulate research questions,
@@ -254,10 +254,10 @@ To refresh an existing installation, run the same command again. If the local ha
 
 A self-contained ChatGPT upload package is built automatically by GitHub Actions.
 
-1. Open [Build Academic Writer Skill](https://github.com/nqmn/academic_writer/actions/workflows/build-academic-writer-skill.yml).
+1. Open [Build Scholarly Research Assistant Skill](https://github.com/nqmn/academic_writer/actions/workflows/build-scholarly-research-assistant-skill.yml).
 2. Open the latest successful workflow run.
-3. Download the **academic-writer-skill** artifact.
-4. Extract or upload the generated **academic-writer.zip** through the Skills interface available in your ChatGPT workspace.
+3. Download the **scholarly-research-assistant-skill** artifact.
+4. Extract or upload the generated **scholarly-research-assistant.zip** through the Skills interface available in your ChatGPT workspace.
 
 The workflow validates the package and retains its artifact for 30 days.
 
@@ -272,7 +272,7 @@ On Windows with PowerShell:
 The script synchronises the bundled references, checks required files and explicit skill references, validates the ZIP structure, and writes:
 
 ```text
-dist/academic-writer.zip
+dist/scholarly-research-assistant.zip
 ```
 
 The archive contains **SKILL.md**, **agents/openai.yaml** and **references/** at its root.
@@ -288,7 +288,7 @@ The repository includes Claude Code plugin metadata in **.claude-plugin/plugin.j
 Natural-language requests are the primary invocation path. Explicit skill invocation is also supported:
 
 ```text
-Use $academic-writer.
+Use $scholarly-research-assistant.
 ```
 
 | Task | Example request |
@@ -307,7 +307,7 @@ Optional **open-*** labels are text-based routing conventions, not required nati
 
 ## System Architecture
 
-Academic Writer is a modular instruction system. The root **SKILL.md** provides the agent entry point; the router selects relevant modules; specialist workflows and methodology notes govern the task; and quality controls are applied before the output is returned.
+Scholarly Research Assistant is a modular instruction system. The root **SKILL.md** provides the agent entry point; the router selects relevant modules; specialist workflows and methodology notes govern the task; and quality controls are applied before the output is returned.
 
 ```mermaid
 flowchart TB
@@ -418,7 +418,7 @@ academic_writer/
 
 ## Attribution and Foundations
 
-Academic Writer is a derivative academic-agent framework informed by established academic-writing and research-methodology sources.
+Scholarly Research Assistant is a derivative academic-agent framework informed by established academic-writing and research-methodology sources.
 
 - **Academic Phrasebank (2023 Enhanced Edition)** by **Dr John Morley** — the primary phraseological and rhetorical foundation for academic writing support.
 - **Kitchenham & Charters, EBSE-2007-01** — systematic review process guidance, particularly for software engineering.
@@ -428,13 +428,13 @@ Academic Writer is a derivative academic-agent framework informed by established
 
 The anti-AI writing-control layer is adapted for formal academic use from a separate humaniser-style approach informed by public discussions of common AI-writing signals.
 
-> Academic Writer is not the Academic Phrasebank itself and is not an official Academic Phrasebank product. Phraseological and methodological foundations are adapted into a modular agent workflow; they should not be treated as a substitute for the original sources.
+> Scholarly Research Assistant is not the Academic Phrasebank itself and is not an official Academic Phrasebank product. Phraseological and methodological foundations are adapted into a modular agent workflow; they should not be treated as a substitute for the original sources.
 
 ---
 
 ## Privacy, Evidence and Research Responsibility
 
-Academic Writer is an instruction and workflow system. It does not independently guarantee access to subscription databases, execute searches in every academic index, verify every citation, or establish the truth of a research claim.
+Scholarly Research Assistant is an instruction and workflow system. It does not independently guarantee access to subscription databases, execute searches in every academic index, verify every citation, or establish the truth of a research claim.
 
 - Supply the relevant papers, database exports or verifiable records for evidence-based synthesis.
 - Verify references, extracted values and quotations against their original sources.
@@ -450,7 +450,7 @@ Distributed under the [Apache License 2.0](LICENSE).
 
 <div align="center">
 
-**Academic Writer** · Structured academic writing and evidence-aware research workflows.
+**Scholarly Research Assistant** · Structured academic writing and evidence-aware research workflows.
 
 <sub>An independent scholarly writing and review framework. Not an official Academic Phrasebank product.</sub>
 
