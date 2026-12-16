@@ -61,36 +61,6 @@ If the user asks to write or revise a section such as:
 
 Then load the section-specific phrase libraries and rhetorical move guidance.
 
-### Manuscript critique mode
-
-If the user mentions:
-
-- `open-critique`
-- review this paper
-- critique this manuscript
-- does this paper have novelty
-- assess novelty
-- evaluate the contribution
-- is this paper publishable
-- check the gap
-- assess the contribution
-- what is wrong with this paper
-- evaluate this abstract
-- score this manuscript
-
-Then load:
-
-- `standards/q1_wos_readiness.md`
-- `workflows/manuscript_diagnosis.md`
-- `methodology/gap_validation.md`
-- `phrases/critical_language.yml`
-- `phrases/cautious_language.yml`
-- `rhetorical_moves/contribution_framing.md`
-- `rhetorical_moves/novelty_positioning.md`
-- `rhetorical_moves/gap_identification.md`
-
-Apply the MANUSCRIPT CRITIQUE AGENT from `AGENTS.md` as the active agent for output structuring, phrase selection, prohibited patterns, hedging obligations, and severity classification.
-
 ### Reviewer response
 
 If the user mentions:
@@ -101,7 +71,13 @@ If the user mentions:
 - revision response
 - response letter
 
-Then load reviewer response modules.
+Then load:
+
+- `phrases/reviewer_response.yml`
+- `reviewer_response/minor_revision.md`
+- `reviewer_response/major_revision.md`
+- `reviewer_response/rebuttal_patterns.md`
+- `reviewer_response/reviewer_tone.md`
 
 ### Single-paper analysis mode
 
@@ -150,36 +126,20 @@ Then load:
 
 - `workflows/manuscript_diagnosis.md`
 
-### Theoretical framework mode
+### Paper structure and outline mode
 
 If the user mentions:
 
-- `open-framework`
-- theoretical framework
-- conceptual framework
-- select a framework
-- justify the framework
-- framework section
-- theory selection
-- theoretical background
-- theoretical lens
-- theoretical contribution
-- theoretical gap
-- unexplored gap
-- underdeveloped theory
-- uncertain findings
-- Lim 2026
-- Grant and Osanloo
-- Luft et al.
+- outline my paper
+- structure this manuscript
+- what sections should my paper have
+- paper template
+- how should I structure
+- full paper flow
 
 Then load:
 
-- `methodology/theoretical_framework.md`
-- `methodology/gap_validation.md`
-- `phrases/theoretical_framework.yml`
-- `rhetorical_moves/contribution_framing.md`
-- `rhetorical_moves/novelty_positioning.md`
-- `rhetorical_moves/gap_identification.md`
+- `workflows/q1_paper_structure.md`
 
 ### Systematic review mode
 
@@ -199,6 +159,11 @@ If the user mentions:
 Then load the methodology layer:
 
 - `methodology/slr_kitchenham.md`
+- `methodology/slr_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- the applicable local Kitchenham, PRISMA, and SEGRESS source notes
+
+Apply the compliance gates to distinguish protocol design from executed and verified review work. Do not invent database searches, screening decisions, counts, or PRISMA flow values.
 
 ### Bibliometric analysis mode
 
@@ -237,7 +202,10 @@ If the user mentions:
 - oral presentation
 - conference talk
 
-Then add presentation style notes.
+Then load:
+
+- `notes/presentation_style.md`
+- `phrases/presentation.yml`
 
 ## Section-to-Module Mapping
 
@@ -309,8 +277,11 @@ If no venue is given, use the manifest default.
 If the task is a formal secondary study, load:
 
 - `methodology/slr_kitchenham.md`
+- `methodology/slr_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- relevant local methodology source notes
 
-Use it together with analysis or synthesis workflows rather than instead of them.
+Use these together with analysis or synthesis workflows rather than instead of them. The compliance gates must distinguish designed, proposed, executed, verified, pending, and blocked work.
 
 If the task is a bibliometric study, load:
 

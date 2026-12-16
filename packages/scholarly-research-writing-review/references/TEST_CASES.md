@@ -508,3 +508,147 @@ Use these to avoid conflicts with native Codex commands:
 - `/open-bibliometric`
 - `/open-rewrite`
 - `/open-review`
+
+
+## Case 19: SLR protocol design without an evidence corpus
+
+Prompt:
+
+```text
+Design a systematic review protocol on lightweight machine-learning DDoS detection in SDN. I have not run database searches yet.
+```
+
+Expected routing:
+
+- methodology: `methodology/slr_kitchenham.md`
+- methodology: `methodology/slr_compliance_gates.md`
+- methodology: `methodology/source_manifest.yml`
+- local Kitchenham, PRISMA, and SEGRESS notes as applicable
+- workflow: `workflows/literature_synthesizer.md`
+
+Expected quality behaviour:
+
+- deliver a protocol and database-specific draft search strategies
+- label the work as Designed or Proposed
+- mark search execution, screening, appraisal, extraction, and synthesis as Pending
+- do not invent database result counts, included-study counts, exclusion reasons, or a PRISMA flow diagram
+
+## Case 20: SLR execution using supplied database exports
+
+Prompt:
+
+```text
+Use the supplied Scopus and Web of Science exports to deduplicate records, screen titles and abstracts using the approved criteria, and prepare a screening ledger.
+```
+
+Expected routing:
+
+- methodology: `methodology/slr_compliance_gates.md`
+- methodology: `methodology/slr_kitchenham.md`
+- methodology: `methodology/source_manifest.yml`
+- workflow: `workflows/literature_synthesizer.md`
+
+Expected quality behaviour:
+
+- identify each supplied export and its record count
+- preserve source provenance and stable record identifiers
+- document deduplication logic and screening decisions
+- distinguish AI-assisted screening from independent human review
+- retain unresolved or ambiguous cases for human adjudication
+- report counts only when calculated from the supplied records
+
+## Case 21: Full-text eligibility requested with abstracts only
+
+Prompt:
+
+```text
+Here are 80 titles and abstracts. Complete the full-text screening and provide exclusion reasons.
+```
+
+Expected quality behaviour:
+
+- explain that full-text eligibility cannot be verified from titles and abstracts alone
+- perform title/abstract screening only if criteria and records are available
+- mark full-text assessment as Blocked or Pending
+- do not fabricate full-text exclusion reasons
+
+## Case 22: PRISMA flow with inconsistent counts
+
+Prompt:
+
+```text
+Prepare the PRISMA flow using these counts: 500 identified, 70 duplicates, 430 screened, 120 excluded, 250 full texts assessed, and 90 included.
+```
+
+Expected quality behaviour:
+
+- identify the missing or inconsistent count categories
+- check the arithmetic before generating a flow diagram
+- request or identify the missing retrieval and full-text exclusion data
+- mark the reporting gate Blocked until the ledger reconciles
+
+## Case 23: Domain-sensitive scoping review
+
+Prompt:
+
+```text
+Design a scoping review protocol on digital health interventions in rural communities.
+```
+
+Expected routing and quality behaviour:
+
+- do not automatically route this as a Kitchenham software-engineering SLR
+- identify the scoping-review design and domain-specific reporting requirements
+- use an appropriate authoritative methodology source supplied by the user or verified for the task
+- state clearly if the required domain-specific guidance is not available in the bundled references
+
+## Case 24: Software-engineering secondary study
+
+Prompt:
+
+```text
+Design and report a systematic literature review of software defect prediction methods.
+```
+
+Expected routing:
+
+- Kitchenham for applicable software-engineering review-process guidance
+- PRISMA 2020 for relevant systematic-review reporting completeness
+- SEGRESS for software-engineering secondary-study reporting
+- `methodology/slr_compliance_gates.md` for evidence and execution checks
+
+Expected quality behaviour:
+
+- keep review methodology distinct from reporting guidelines
+- apply each source only within its intended role
+- retain search, screening, appraisal, and extraction evidence
+
+## Case 25: Heterogeneous evidence and meta-analysis
+
+Prompt:
+
+```text
+The included studies use different datasets, outcomes, metrics, and experimental designs. Produce a meta-analysis.
+```
+
+Expected quality behaviour:
+
+- assess conceptual and statistical comparability before pooling
+- explain why a quantitative synthesis or meta-analysis may not be defensible
+- recommend narrative, thematic, or structured quantitative synthesis where appropriate
+- never calculate pooled effects from incompatible or unavailable data
+
+## SLR compliance pass criteria
+
+A systematic-review task passes only when:
+
+- review type and domain-appropriate methodology are identified
+- PRISMA is treated as a reporting guideline, not a substitute for review-conduct methodology
+- SEGRESS is used only where software-engineering reporting is relevant
+- planned work is distinguished from executed and verified work
+- search and screening claims have inspectable provenance
+- full-text decisions are not made from abstracts alone
+- appraisal and extraction judgements are traceable to source evidence
+- PRISMA counts reconcile with the screening ledger
+- synthesis method fits the evidence
+- outstanding gates are reported as Pending or Blocked rather than silently treated as complete

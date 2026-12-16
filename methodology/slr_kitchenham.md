@@ -15,6 +15,8 @@ Use this module when the user asks for:
 
 This is a methodology layer, not a prose-style layer. It governs review design, evidence handling, and reporting discipline.
 
+For execution-state, evidence-provenance, screening, extraction, and reporting acceptance checks, always use `methodology/slr_compliance_gates.md` alongside this module. This module governs review-process design; the compliance-gates module prevents planned work from being misreported as completed work.
+
 ## Local source policy
 
 For SLR, SMS, tertiary-study, PRISMA, SEGRESS, or Kitchenham-related tasks, use the local text sources in this repository before considering any web lookup.

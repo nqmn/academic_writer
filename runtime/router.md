@@ -159,6 +159,11 @@ If the user mentions:
 Then load the methodology layer:
 
 - `methodology/slr_kitchenham.md`
+- `methodology/slr_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- the applicable local Kitchenham, PRISMA, and SEGRESS source notes
+
+Apply the compliance gates to distinguish protocol design from executed and verified review work. Do not invent database searches, screening decisions, counts, or PRISMA flow values.
 
 ### Bibliometric analysis mode
 
@@ -272,8 +277,11 @@ If no venue is given, use the manifest default.
 If the task is a formal secondary study, load:
 
 - `methodology/slr_kitchenham.md`
+- `methodology/slr_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- relevant local methodology source notes
 
-Use it together with analysis or synthesis workflows rather than instead of them.
+Use these together with analysis or synthesis workflows rather than instead of them. The compliance gates must distinguish designed, proposed, executed, verified, pending, and blocked work.
 
 If the task is a bibliometric study, load:
 

@@ -1,6 +1,6 @@
 ---
 name: academic-writer
-description: Comprehensive scholarly writing, literature analysis, synthesis, manuscript diagnosis, systematic-review support, and bibliometric-analysis support for Q1-ready academic work. Use when Codex needs to draft or revise manuscript sections, write literature reviews, identify research gaps, analyze a single research paper, synthesize multiple papers, assess whether a draft is Q1-ready, prepare reviewer responses, design SLR/SMS/tertiary-review outputs using Kitchenham, SEGRESS, and PRISMA-aligned logic, or plan bibliometric studies from Web of Science or Scopus exports. Natural-language requests are the primary invocation path. Optional `open-*` routing labels such as `open-rewrite`, `open-review`, `open-diagnose`, `open-analyze`, `open-synthesize`, `open-slr`, `open-bibliometric`, `open-intro`, `open-litreview`, `open-methods`, `open-discussion`, `open-abstract`, and `open-response` may also be used as text conventions.
+description: Comprehensive scholarly writing, literature analysis, synthesis, manuscript diagnosis, systematic-review support, and bibliometric-analysis support for Q1-ready academic work. Use when a user needs to draft or revise manuscript sections, write literature reviews, identify research gaps, analyze a single research paper, synthesize multiple papers, assess whether a draft is Q1-ready, prepare reviewer responses, design SLR/SMS/tertiary-review outputs using Kitchenham, SEGRESS, and PRISMA-aligned logic, or plan bibliometric studies from Web of Science or Scopus exports. Natural-language requests are the primary invocation path. Optional `open-*` routing labels such as `open-rewrite`, `open-review`, `open-diagnose`, `open-analyze`, `open-synthesize`, `open-slr`, `open-bibliometric`, `open-intro`, `open-litreview`, `open-methods`, `open-discussion`, `open-abstract`, and `open-response` may also be used as text conventions.
 ---
 
 # Academic Writer
@@ -204,6 +204,16 @@ Use supporting notes when needed, including:
 - `methodology/source_notes/grant_osanloo_theoretical_framework_2014.md`
 - `methodology/source_notes/klopper_matrix_literature_review_2007.md`
 - `methodology/source_notes/lim_2026_theory_development.md`
+
+#### Mandatory SLR compliance control
+
+Before any SLR, SMS, tertiary-study, Kitchenham, SEGRESS, PRISMA, or systematic-review execution task, read and apply:
+
+- `methodology/slr_compliance_gates.md`
+
+This file is mandatory alongside `methodology/slr_kitchenham.md`. The methodology module governs review design; the compliance-gates module governs evidence provenance, execution-state claims, stage acceptance, screening traceability, extraction traceability, synthesis validity, and reporting audits.
+
+Never imply that a review stage was executed merely because a protocol or plan was generated. Label work accurately as **designed**, **proposed**, **executed**, **verified**, **pending**, or **blocked**. Do not invent database searches, result counts, screening decisions, exclusion reasons, quality scores, extracted findings, or PRISMA flow numbers. A stage can be marked verified only when its supporting records are available and checked.
 
 ### Bibliometric work
 

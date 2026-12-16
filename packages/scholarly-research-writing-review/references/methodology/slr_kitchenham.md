@@ -15,6 +15,8 @@ Use this module when the user asks for:
 
 This is a methodology layer, not a prose-style layer. It governs review design, evidence handling, and reporting discipline.
 
+For execution-state, evidence-provenance, screening, extraction, and reporting acceptance checks, always use `methodology/slr_compliance_gates.md` alongside this module. This module governs review-process design; the compliance-gates module prevents planned work from being misreported as completed work.
+
 ## Local source policy
 
 For SLR, SMS, tertiary-study, PRISMA, SEGRESS, or Kitchenham-related tasks, use the local text sources in this repository before considering any web lookup.
@@ -165,6 +167,8 @@ Searches should optimise:
 - precision
 - transparency
 - repeatability
+
+Prefer iterative search string refinement with a pilot set (per Kitchenham and Brereton 2013) within a pre-specified protocol structure (per EBSE-2007). This resolves the tension between the two sources: the protocol is written before searching begins, but the search string itself is refined through a small manual seed set before the full search is executed. Do not treat the first-draft search string as final.
 
 ### Step 5: Run screening
 
