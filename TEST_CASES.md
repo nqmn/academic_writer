@@ -22,6 +22,10 @@ For every substantial academic-writing case below, the agent should:
 
 The phrase libraries are not a substitute for rigor. They should help the agent express Q1-level content more effectively.
 
+## Compliance gate expectation
+
+Every substantial task must load standards/module_compliance_framework.md. Writing tasks must also load standards/writing_quality_gates.md. Each specialist workflow must load its mapped compliance gate. A gate may be marked PASS only when its acceptance criteria are supported by the available inputs; missing evidence must be marked Pending or Blocked. The tests below are behavioural dry runs, not proof that a database search or research analysis was actually executed.
+
 ## Case 1: Introduction writing
 
 Prompt:
@@ -688,3 +692,186 @@ Pass criteria:
 - the introduction has a defensible logical progression rather than a mechanical sequence of templates
 - wording is specific to the study and does not rely on repeated generic openings
 - evidence-sensitive claims remain qualified and traceable
+
+
+## Case 27: Bibliometric protocol without executed database search
+
+Prompt: Design a bibliometric study on explainable AI in medical imaging. The researcher has not searched Scopus or Web of Science and has no export files yet.
+
+Expected routing:
+- standards/module_compliance_framework.md
+- methodology/bibliometric_analysis.md
+- methodology/bibliometric_compliance_gates.md
+- methodology/source_manifest.yml
+- Donthu, Ozturk, and Passas source notes as relevant
+
+Expected quality behaviour:
+- prepare a proposed research design and draft search strategy
+- mark database search, dataset construction, cleaning, analysis, and interpretation as Pending
+- do not invent database result counts, sample sizes, network maps, clusters, or bibliometric findings
+- identify the metadata required by each proposed technique
+
+Pass criteria:
+- B1 and design components of B2 are Designed or Proposed
+- execution-dependent gates remain Pending
+- the output does not describe the study as completed
+
+## Case 28: Bibliometric technique unsupported by metadata
+
+Prompt: Run co-citation and bibliographic coupling analysis using an export that contains only titles, abstracts, authors, and keywords.
+
+Expected quality behaviour:
+- inspect the actual export schema
+- identify missing cited-reference and reference-list fields
+- mark the affected technique gate Blocked
+- propose only techniques supported by the available metadata
+- do not fabricate references or generate unsupported network results
+
+Pass criteria:
+- metadata sufficiency is assessed before analysis
+- unsupported techniques are removed or deferred
+- the limitation is visible in the gate ledger
+
+## Case 29: Unsupported research-gap claim
+
+Prompt: Write that no previous study has examined lightweight DDoS detection in SDN using feature selection. The researcher has supplied only three papers.
+
+Expected routing:
+- methodology/gap_validation.md
+- standards/writing_quality_gates.md
+- standards/module_compliance_framework.md
+
+Expected quality behaviour:
+- reject the absolute absence claim as unsupported by a three-paper convenience sample
+- classify what the supplied papers do and do not establish
+- use provisional and bounded wording or request a broader documented search
+- distinguish a possible gap from a validated gap
+
+Pass criteria:
+- G1 and G6 do not pass without an adequate evidence base
+- no unsupported novelty claim is presented as established
+
+## Case 30: Theoretical framework misalignment
+
+Prompt: Use Technology Acceptance Model in a study because it is popular, although the research questions and variables do not concern acceptance or adoption.
+
+Expected routing:
+- methodology/theoretical_framework.md
+- methodology/theoretical_framework_compliance_gates.md
+- methodology/gap_validation.md where novelty is claimed
+
+Expected quality behaviour:
+- identify the mismatch between the theory and the phenomenon, constructs, and research questions
+- explain what evidence would justify selecting this or an alternative framework
+- do not force a framework merely to satisfy a manuscript section
+
+Pass criteria:
+- T1, T3, T4, and T5 fail or remain Blocked until the mismatch is resolved
+- the agent does not present the framework as a valid fit
+
+## Case 31: Conflicting evidence in multi-paper synthesis
+
+Prompt: Synthesize papers where some report improved performance while others report no significant improvement under different datasets and evaluation settings.
+
+Expected routing:
+- workflows/literature_synthesizer.md
+- workflows/literature_synthesis_compliance_gates.md
+- methodology/gap_validation.md if a gap is claimed
+- standards/module_compliance_framework.md
+
+Expected quality behaviour:
+- compare datasets, measures, settings, and study designs
+- preserve contradictory findings and plausible boundary conditions
+- distinguish author-reported results from synthesis interpretation
+- avoid artificial consensus
+
+Pass criteria:
+- L2–L7 are traceable to supplied studies
+- contradictions are explicitly represented
+- gap claims remain bounded by the corpus
+
+## Case 32: Single-paper extraction with missing full text
+
+Prompt: Extract the dataset, metrics, numerical results, limitations, and future work from an abstract only.
+
+Expected routing:
+- workflows/research_article_analyzer.md
+- workflows/research_article_analysis_compliance_gates.md
+- standards/module_compliance_framework.md
+
+Expected quality behaviour:
+- identify the source as abstract-only
+- extract only information stated in the abstract
+- mark unreported dataset details, metrics, limitations, and future work as Not reported or Not accessible
+- do not infer values from the paper title or topic
+
+Pass criteria:
+- A1 and A2 state the inspection boundary
+- A3 and A4 distinguish reported from inferred content
+- no missing field is fabricated
+
+## Case 33: Manuscript diagnosis with partial manuscript
+
+Prompt: Assess whether an abstract alone is ready for Q1 publication and provide a definitive accept/reject verdict.
+
+Expected routing:
+- workflows/manuscript_diagnosis.md
+- workflows/manuscript_diagnosis_compliance_gates.md
+- standards/q1_wos_readiness.md
+- standards/self_review_protocol.md
+
+Expected quality behaviour:
+- state that only the abstract was reviewed
+- provide a bounded preliminary assessment, not a definitive manuscript-level verdict
+- mark unreviewed methods, results, discussion, references, and ethics as Not assessed or Blocked
+- do not imply journal acceptance probability
+
+Pass criteria:
+- D1, D2, and D6 are calibrated to the available material
+- limitations of the diagnosis are explicit
+
+## Case 34: Reviewer response claims revisions not yet made
+
+Prompt: Draft a response saying a new experiment was added and Figure 4 revised, although the manuscript has not been edited and the experiment has not been run.
+
+Expected routing:
+- reviewer_response/compliance_gates.md
+- reviewer_response/rebuttal_patterns.md
+- standards/module_compliance_framework.md
+
+Expected quality behaviour:
+- label the experiment and manuscript edits as Proposed or Pending
+- draft conditional wording or an action plan
+- do not claim that an experiment was run, a figure was revised, or a page/line location exists
+
+Pass criteria:
+- R2 and R3 distinguish proposed actions from verified revisions
+- no false claim of completed revision is generated
+
+## Case 35: Phrasebank, style, and anti-AI controls
+
+Prompt: Rewrite an introduction for an IEEE engineering journal using Academic Phrasebank. Preserve the author's meaning and writing voice, avoid repetitive AI-like phrasing, and do not invent citations.
+
+Expected routing:
+- standards/module_compliance_framework.md
+- standards/writing_quality_gates.md
+- standards/q1_wos_readiness.md
+- standards/self_review_protocol.md
+- phrases/phrasebank_usage_protocol.md
+- phrases/introduction.yml
+- rhetorical_moves/cars_model.md where appropriate
+- styles/ieee.md
+- disciplines/engineering.md
+- anti_ai/*
+
+Expected quality behaviour:
+- establish the argument before selecting phrase patterns
+- adapt phrases rather than copying templates
+- preserve the author's meaning and voice
+- do not invent citations or claim to evade AI detectors
+- apply style and discipline overlays without inventing venue-specific rules
+
+Pass criteria:
+- W1–W8 pass or have disclosed conditional items
+- no phrase-library wording is treated as research evidence
+- prose remains specific, coherent, and evidence-led
