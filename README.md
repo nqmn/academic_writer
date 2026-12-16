@@ -399,6 +399,7 @@ academic_writer/
 | [TEST_CASES.md](TEST_CASES.md) | Routing and quality validation cases |
 | [Q1 Readiness](standards/q1_wos_readiness.md) | Default manuscript quality standard |
 | [Self-review Protocol](standards/self_review_protocol.md) | Final quality-control procedure |
+| [Phrasebank Usage Protocol](phrases/phrasebank_usage_protocol.md) | Rhetorical guidance, phrase adaptation and evidence-integrity controls |
 | [SLR Methodology](methodology/slr_kitchenham.md) | Systematic-review process guidance |
 | [SLR Compliance Gates](methodology/slr_compliance_gates.md) | Evidence, execution and reporting controls |
 | [Bibliometric Methodology](methodology/bibliometric_analysis.md) | Bibliometric study design and analysis guidance |

@@ -47,6 +47,10 @@ Read `AGENTS.md` first when the task is broad, high-stakes, or requires system-l
 - Perform an anti-AI cleanup pass before returning polished prose, diagnostics, syntheses, rebuttals, or submission-oriented revisions.
 - Ask at most one focused clarification question when missing information would materially change the output.
 
+## Phrasebank integration
+
+For every task that drafts or revises academic prose, read and apply `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries. The protocol governs rhetorical diagnosis, argument-first drafting, phrase adaptation, paragraph development, evidence integrity, and the final repetition check. Phrase libraries support expression; they are not sources of research evidence or sentence templates.
+
 ## Default modules
 
 For substantial academic work, always read:

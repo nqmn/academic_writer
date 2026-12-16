@@ -9,6 +9,7 @@ This file tells the agent how to infer module selection from a short user reques
 - Ask follow-up questions only when a missing choice would materially change the output.
 - Apply `runtime/ambiguity_policy.md` by default for inference and questioning behavior.
 - Apply `standards/q1_wos_readiness.md` by default unless the user explicitly asks for a rough draft, a lower-tier target, or a non-submission-grade output.
+- For every academic prose drafting or revision task, load `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries; establish the argument and evidence before choosing rhetorical wording.
 
 ## Inference Order
 
@@ -60,6 +61,8 @@ If the user asks to write or revise a section such as:
 - abstract
 
 Then load the section-specific phrase libraries and rhetorical move guidance.
+
+Mandatory first: `phrases/phrasebank_usage_protocol.md`. Use phrase variants as adaptable rhetorical patterns, not sentence templates.
 
 ### Reviewer response
 

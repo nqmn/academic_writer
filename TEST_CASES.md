@@ -652,3 +652,39 @@ A systematic-review task passes only when:
 - PRISMA counts reconcile with the screening ledger
 - synthesis method fits the evidence
 - outstanding gates are reported as Pending or Blocked rather than silently treated as complete
+
+
+## Case 26: Phrasebank as rhetorical guidance, not sentence templates
+
+Prompt:
+
+```text
+Draft a three-paragraph introduction from the supplied study details and papers.
+Use Academic Phrasebank-informed academic language, but retain a natural scholarly argument and avoid formulaic wording.
+```
+
+Expected routing:
+
+- `phrases/phrasebank_usage_protocol.md`
+- the relevant section-specific phrase library, such as `phrases/introduction.yml`
+- relevant rhetorical-move guidance, including `rhetorical_moves/cars_model.md` where appropriate
+- `methodology/gap_validation.md` when a research gap or novelty claim is made
+- the applicable discipline and journal-style overlays
+- default Q1, self-review, and anti-AI controls
+
+Expected quality behaviour:
+
+- establish the argument from the supplied study details and evidence before selecting phrase patterns
+- identify the communicative purpose of each paragraph and use only rhetorical moves that fit
+- adapt phrase patterns rather than reproducing complete stock sentences
+- develop coherent relationships among claims, evidence, interpretation, and study purpose
+- preserve the author's voice and discipline-specific conventions
+- do not claim that few or no studies exist unless the supplied or verified literature supports that statement
+- do not treat Phrasebank examples as citations or evidence
+
+Pass criteria:
+
+- phrase libraries guide rhetorical function and expression without dictating the manuscript's argument
+- the introduction has a defensible logical progression rather than a mechanical sequence of templates
+- wording is specific to the study and does not rely on repeated generic openings
+- evidence-sensitive claims remain qualified and traceable

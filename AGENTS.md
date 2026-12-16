@@ -188,6 +188,28 @@ Phrases must:
 
 
 
+\# PHRASEBANK INTEGRATION PROTOCOL
+
+
+Before drafting or revising academic prose:
+
+
+\* load and apply `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries
+
+\* identify the communicative purpose and establish the argument from the author's actual research content before choosing wording
+
+\* select rhetorical moves that fit the manuscript section, discipline, evidence, and target journal
+
+\* adapt phrase patterns to the intended meaning rather than reproducing complete stock sentences
+
+\* develop logical relationships among claims, evidence, interpretation, and implications
+
+\* preserve the author's voice and avoid repetitive phrase patterns or formulaic paragraph structures
+
+\* verify that gap, novelty, consensus, causal, and significance claims are supported by the literature or study evidence
+
+\* treat phrase libraries as language resources, never as evidence sources or citation authorities
+
 \---
 
 

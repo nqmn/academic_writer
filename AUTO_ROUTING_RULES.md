@@ -17,6 +17,7 @@ Unless the user explicitly disables it, the agent should:
 - keep anti-AI controls enabled
 - keep the Q1 WoS readiness standard enabled
 - keep the self-review protocol enabled
+- before drafting or revising academic prose, load `phrases/phrasebank_usage_protocol.md` and apply it before selecting section-specific phrase libraries
 - keep gap validation enabled when the task involves novelty or gap framing
 - use the manifest defaults when style or spelling is unspecified
 - ask follow-up questions only when the missing information would materially change the output
