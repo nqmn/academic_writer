@@ -82,7 +82,7 @@ foreach ($sourceId in @("donthu_bibliometric_2021", "ozturk_bibliometric_design_
 }
 
 foreach ($caseId in 27..35) {
-    if (-not $tests.Contains("## Case $caseId:")) {
+    if (-not $tests.Contains(("## Case {0}:" -f $caseId))) {
         throw "Compliance test case is missing: Case $caseId"
     }
 }
