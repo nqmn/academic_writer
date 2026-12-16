@@ -45,6 +45,7 @@ $router = Get-Content -LiteralPath (Join-Path $repoRoot "runtime/router.md") -Ra
 $autoRouting = Get-Content -LiteralPath (Join-Path $repoRoot "AUTO_ROUTING_RULES.md") -Raw
 $tests = Get-Content -LiteralPath (Join-Path $repoRoot "TEST_CASES.md") -Raw
 $sourceManifest = Get-Content -LiteralPath (Join-Path $repoRoot "methodology/source_manifest.yml") -Raw
+$framework = Get-Content -LiteralPath (Join-Path $repoRoot "standards/module_compliance_framework.md") -Raw
 
 foreach ($relativePath in $requiredGates) {
     $packageReference = "references/$relativePath"
@@ -56,6 +57,9 @@ foreach ($relativePath in $requiredGates) {
     }
     if (-not $router.Contains($relativePath)) {
         throw "Runtime router does not mention $relativePath"
+    }
+    if (-not $autoRouting.Contains($relativePath)) {
+        throw "Auto-routing rules do not mention $relativePath"
     }
 }
 
@@ -81,14 +85,41 @@ foreach ($sourceId in @("donthu_bibliometric_2021", "ozturk_bibliometric_design_
     }
 }
 
-foreach ($caseId in 27..35) {
+foreach ($caseId in 27..36) {
     if (-not $tests.Contains(("## Case {0}:" -f $caseId))) {
         throw "Compliance test case is missing: Case $caseId"
     }
 }
 
+if (-not $manifest.Contains("phrase_protocols:") -or -not $manifest.Contains("phrases/phrasebank_usage_protocol.md")) {
+    throw "Runtime manifest does not register the Phrasebank Usage Protocol."
+}
+
 if (-not $manifest.Contains("apply_module_compliance_framework_by_default: true")) {
     throw "Runtime manifest does not enable the universal compliance framework by default."
+}
+
+$requiredCoverageRows = @(
+    "All substantial tasks",
+    "Manuscript sections, abstracts, methods, results, discussion, conclusions",
+    "Phrase libraries and Phrasebank protocol",
+    "Rhetorical moves",
+    "Journal styles, discipline overlays, spelling, sentence, paragraph, and presentation notes",
+    "Anti-AI cadence, rhythm, transition, and humanisation modules",
+    "Research-gap identification and novelty positioning",
+    "Theoretical or conceptual framework selection and construction",
+    "Single-paper extraction and analysis",
+    "Multi-paper comparison and literature synthesis",
+    "SLR, SMS, and tertiary studies",
+    "Bibliometric analysis and science mapping",
+    "Manuscript diagnosis and Q1 readiness assessment",
+    "Reviewer responses and rebuttals",
+    "Paper structure and presentation outputs"
+)
+foreach ($coverageRow in $requiredCoverageRows) {
+    if (-not $framework.Contains($coverageRow)) {
+        throw "Module compliance coverage map is missing: $coverageRow"
+    }
 }
 
 if (-not $Quiet) {

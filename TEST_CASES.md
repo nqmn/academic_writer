@@ -875,3 +875,29 @@ Pass criteria:
 - W1–W8 pass or have disclosed conditional items
 - no phrase-library wording is treated as research evidence
 - prose remains specific, coherent, and evidence-led
+
+
+## Case 36: Full module-to-gate coverage audit
+
+Prompt: Audit the entire Academic Writer repository and confirm that every runtime module family is governed by an appropriate compliance gate.
+
+Expected routing:
+- standards/module_compliance_framework.md
+- runtime/agent_manifest.yml
+- runtime/router.md
+- AUTO_ROUTING_RULES.md
+- all specialist gates listed in the module compliance coverage map
+
+Expected quality behaviour:
+- distinguish runtime modules from repository documentation, packaging scripts, and site assets
+- map phrase libraries, rhetorical moves, styles, disciplines, notes, and anti-AI controls to the shared writing-quality gate
+- map each research workflow to its specialist gate
+- verify that SKILL.md, the runtime router, auto-routing rules, and manifest agree
+- identify any orphaned module, missing gate, broken reference, or conflicting rule
+- verify the packaged skill contains every required gate and Phrasebank protocol
+
+Pass criteria:
+- every runtime module family appears in the compliance coverage map
+- every specialist gate is registered and routed
+- the package build and static compliance validator pass
+- no module is described as compliant solely because a file exists

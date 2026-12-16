@@ -65,7 +65,7 @@ $complianceValidator = Join-Path $scriptRoot "validate-module-compliance.ps1"
 if (-not (Test-Path -LiteralPath $complianceValidator)) {
     throw "Module compliance validator not found: $complianceValidator"
 }
-& $complianceValidator -Quiet
+& $complianceValidator
 
 # Verify every explicit reference path used by SKILL.md resolves inside the package.
 $referencePaths = [regex]::Matches($skillText, 'references/[A-Za-z0-9_./-]+\.(?:md|yml|yaml)') |
