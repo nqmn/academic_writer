@@ -400,6 +400,14 @@ academic_writer/
 | [Q1 Readiness](standards/q1_wos_readiness.md) | Default manuscript quality standard |
 | [Self-review Protocol](standards/self_review_protocol.md) | Final quality-control procedure |
 | [Phrasebank Usage Protocol](phrases/phrasebank_usage_protocol.md) | Rhetorical guidance, phrase adaptation and evidence-integrity controls |
+| [Module Compliance Framework](standards/module_compliance_framework.md) | Universal task, provenance, method-fit and evidence controls |
+| [Writing Quality Gates](standards/writing_quality_gates.md) | Acceptance checks for phrasebank, rhetorical, style, discipline and prose modules |
+| [Bibliometric Compliance Gates](methodology/bibliometric_compliance_gates.md) | Dataset, metadata, parameter, reproducibility and reporting controls |
+| [Theoretical Framework Compliance Gates](methodology/theoretical_framework_compliance_gates.md) | Theory fit, construct logic and study-alignment checks |
+| [Literature Synthesis Compliance Gates](workflows/literature_synthesis_compliance_gates.md) | Multi-paper evidence and synthesis checks |
+| [Article Analysis Compliance Gates](workflows/research_article_analysis_compliance_gates.md) | Single-paper extraction and traceability checks |
+| [Manuscript Diagnosis Compliance Gates](workflows/manuscript_diagnosis_compliance_gates.md) | Diagnosis evidence, severity and verdict controls |
+| [Reviewer Response Compliance Gates](reviewer_response/compliance_gates.md) | Comment coverage and verified revision controls |
 | [SLR Methodology](methodology/slr_kitchenham.md) | Systematic-review process guidance |
 | [SLR Compliance Gates](methodology/slr_compliance_gates.md) | Evidence, execution and reporting controls |
 | [Bibliometric Methodology](methodology/bibliometric_analysis.md) | Bibliometric study design and analysis guidance |

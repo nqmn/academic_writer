@@ -40,6 +40,16 @@ $requiredFiles = @(
     "references/methodology/source_notes/prisma_2020_core.md",
     "references/methodology/source_notes/segress_core.md",
     "references/methodology/bibliometric_analysis.md"
+    "references/standards/module_compliance_framework.md",
+    "references/standards/writing_quality_gates.md",
+    "references/phrases/phrasebank_usage_protocol.md",
+    "references/methodology/bibliometric_compliance_gates.md",
+    "references/methodology/theoretical_framework_compliance_gates.md",
+    "references/methodology/gap_validation.md",
+    "references/workflows/literature_synthesis_compliance_gates.md",
+    "references/workflows/research_article_analysis_compliance_gates.md",
+    "references/workflows/manuscript_diagnosis_compliance_gates.md",
+    "references/reviewer_response/compliance_gates.md"
 )
 
 foreach ($relativePath in $requiredFiles) {
@@ -49,6 +59,13 @@ foreach ($relativePath in $requiredFiles) {
         throw "Required skill reference is missing: $relativePath"
     }
 }
+
+# Run module-to-gate coverage checks after the source references have been synchronised.
+$complianceValidator = Join-Path $scriptRoot "validate-module-compliance.ps1"
+if (-not (Test-Path -LiteralPath $complianceValidator)) {
+    throw "Module compliance validator not found: $complianceValidator"
+}
+& $complianceValidator -Quiet
 
 # Verify every explicit reference path used by SKILL.md resolves inside the package.
 $referencePaths = [regex]::Matches($skillText, 'references/[A-Za-z0-9_./-]+\.(?:md|yml|yaml)') |
