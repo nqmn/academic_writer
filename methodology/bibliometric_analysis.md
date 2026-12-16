@@ -14,6 +14,8 @@ Use this module when the user asks for:
 
 This is a methodology layer, not a prose-style layer. It governs study design, dataset construction, technique selection, analysis logic, and reporting discipline for bibliometric research.
 
+For execution-state, dataset provenance, metadata sufficiency, parameter transparency, reproducibility, and reporting acceptance checks, always use methodology/bibliometric_compliance_gates.md alongside this module and the Module Compliance Framework.
+
 ## Local source policy
 
 For bibliometric-analysis tasks, use the local methodology notes in this repository before considering any web lookup.
@@ -268,4 +270,4 @@ Human validation is still required for:
 
 ## Router Rule
 
-When the user says `bibliometric`, `science mapping`, `citation analysis`, `co-citation`, `bibliographic coupling`, `co-word`, `keyword co-occurrence`, `VOSviewer`, `CiteSpace`, `Bibliometrix`, or `Gephi`, load this module in addition to any relevant writing or synthesis workflow.
+When the user says `bibliometric`, `science mapping`, `citation analysis`, `co-citation`, `bibliographic coupling`, `co-word`, `keyword co-occurrence`, `VOSviewer`, `CiteSpace`, `Bibliometrix`, or `Gephi`, load this module, methodology/bibliometric_compliance_gates.md, methodology/source_manifest.yml, and the relevant source notes in addition to any relevant writing or synthesis workflow.

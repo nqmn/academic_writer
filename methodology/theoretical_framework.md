@@ -11,6 +11,7 @@ Use this module when the task involves:
 - constructing a literature review organised around theoretical or conceptual concepts
 
 Load this module together with `methodology/gap_validation.md` and `rhetorical_moves/contribution_framing.md` whenever theoretical positioning is central to the task.
+For selection, alignment, construction, and theoretical-contribution acceptance checks, also load methodology/theoretical_framework_compliance_gates.md. Do not treat the integration checklist in this file as a substitute for those gates.
 
 ---
 
