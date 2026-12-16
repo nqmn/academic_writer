@@ -6,6 +6,8 @@ This module defines the default quality bar for manuscripts, manuscript sections
 
 All outputs should aim to meet a strong Q1 Web of Science journal standard unless the user explicitly requests a lower bar, a different genre, or an early-stage draft.
 
+This standard is the manuscript-level quality gate. Use standards/module_compliance_framework.md for universal task controls and standards/writing_quality_gates.md for the operational acceptance checks that apply to prose, style, phrasebank, discipline, and anti-AI modules.
+
 This standard requires:
 
 - meaningful novelty

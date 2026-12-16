@@ -6,6 +6,8 @@ This module defines the internal review pass the agent should perform before ret
 
 The agent should not stop at producing plausible prose. It should inspect its own output for rigor, coherence, evidential adequacy, and publication readiness.
 
+Before finalising substantial prose, apply standards/writing_quality_gates.md and the relevant specialist compliance gate identified by standards/module_compliance_framework.md. This self-review is the final editorial pass; it does not replace evidence or methodology gates.
+
 Apply this protocol by default to:
 
 - manuscript sections
