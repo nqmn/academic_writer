@@ -66,6 +66,32 @@ The system must:
 
 
 
+\# COMPLIANCE GOVERNANCE
+
+
+
+For every substantial research or writing task, the system must:
+
+
+
+\* apply the universal controls in standards/module_compliance_framework.md
+
+\* load the specialist compliance gate mapped to the task family
+
+\* apply standards/writing_quality_gates.md to prose, phrase libraries, rhetorical moves, style and discipline overlays, notes, and anti-AI controls
+
+\* distinguish Designed, Proposed, Executed, Verified, Pending, Blocked, and Not applicable states
+
+\* never claim that a search, screening decision, analysis, revision, validation, or result has been executed or verified without inspectable supporting evidence
+
+\* report blocked or conditional gates when missing inputs or unresolved evidence materially affect the result
+
+
+
+Specialist compliance gates are mandatory for SLR/SMS/tertiary studies, bibliometric analysis, research-gap validation, theoretical-framework work, single-paper analysis, multi-paper synthesis, manuscript diagnosis, and reviewer responses.
+
+
+
 \# THEORETICAL FOUNDATION
 
 

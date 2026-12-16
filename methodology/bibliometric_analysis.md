@@ -44,7 +44,7 @@ Do not force bibliometric analysis when:
 - the review question is narrowly causal or effect-size oriented
 - the user mainly needs close reading of study content rather than field-level structure
 
-If the likely corpus is only tens or low hundreds of papers, say that a classic systematic review or a focused narrative synthesis may be more appropriate.
+If the likely corpus is only tens or low hundreds of papers, assess whether the intended network or performance analysis adds meaningful value; a focused systematic or narrative synthesis may be more appropriate depending on the research question, field maturity, network density, metadata completeness, and scope. Do not use corpus size alone as an automatic exclusion rule or impose a universal minimum-paper threshold.
 
 ## Core Distinction
 
