@@ -28,8 +28,6 @@ module_groups:
     - workflows/research_article_analysis_compliance_gates.md
     - workflows/manuscript_diagnosis_compliance_gates.md
     - reviewer_response/compliance_gates.md
-  phrase_protocols:
-    - phrases/phrasebank_usage_protocol.md
   styles:
     - styles/ieee.md
     - styles/elsevier.md
@@ -157,6 +155,7 @@ selection_rules:
 special_modes:
   presentation:
     additional_modules:
+      - standards/writing_quality_gates.md
       - notes/presentation_style.md
   reviewer_response:
     additional_modules:
