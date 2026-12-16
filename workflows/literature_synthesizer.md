@@ -15,6 +15,8 @@ Use this workflow when the user asks to:
 
 This workflow is for multi-paper synthesis, not single-paper extraction.
 
+For evidence provenance, cross-study comparability, contradiction handling, gap claims, and citation acceptance checks, always use workflows/literature_synthesis_compliance_gates.md together with standards/module_compliance_framework.md. Formal SLR, SMS, and tertiary-study tasks must additionally use methodology/slr_compliance_gates.md.
+
 ## Inputs
 
 - two or more papers, summaries, matrix rows, or prior article-analysis outputs

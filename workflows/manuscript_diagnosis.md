@@ -12,6 +12,8 @@ Use this workflow when the user asks to:
 
 This workflow is for diagnosis and upgrade planning, not only rewriting.
 
+For evidence-based criticism, severity calibration, repair traceability, scorecard calibration, and verdict acceptance checks, always use workflows/manuscript_diagnosis_compliance_gates.md with standards/module_compliance_framework.md.
+
 ## Inputs
 
 - a manuscript, section draft, summary, or review comments

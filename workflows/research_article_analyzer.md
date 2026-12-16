@@ -15,6 +15,8 @@ Use this workflow when the user provides or references a single research paper a
 
 This workflow is for single-paper deconstruction, not cross-paper synthesis.
 
+For source identity, extraction traceability, stated-versus-inferred separation, numerical accuracy, and output acceptance checks, always use workflows/research_article_analysis_compliance_gates.md together with standards/module_compliance_framework.md.
+
 ## Inputs
 
 - one PDF, article text, or a clear article reference
