@@ -13,6 +13,7 @@ on:
       - "SKILL.md"
       - "TEST_CASES.md"
       - "anti_ai/**"
+      - "agents/**"
       - "disciplines/**"
       - "methodology/**"
       - "notes/**"
@@ -24,8 +25,7 @@ on:
       - "styles/**"
       - "workflows/**"
       - "packages/scholarly-research-writing-review/**"
-      - "scripts/build-chatgpt-skill.ps1"
-      - "scripts/sync-skill-package.ps1"
+      - "scripts/**"
       - ".github/workflows/build-academic-writer-skill.yml"
   workflow_dispatch:
 
