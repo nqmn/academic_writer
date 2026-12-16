@@ -50,6 +50,19 @@ foreach ($relativePath in $requiredFiles) {
     }
 }
 
+# Verify every explicit reference path used by SKILL.md resolves inside the package.
+$referencePaths = [regex]::Matches($skillText, 'references/[A-Za-z0-9_./-]+\.(?:md|yml|yaml)') |
+    ForEach-Object { $_.Value } |
+    Sort-Object -Unique
+
+foreach ($relativePath in $referencePaths) {
+    $nativeRelativePath = $relativePath.Replace('/', [System.IO.Path]::DirectorySeparatorChar)
+    $fullPath = Join-Path $packageRoot $nativeRelativePath
+    if (-not (Test-Path -LiteralPath $fullPath)) {
+        throw "SKILL.md contains a broken reference: $relativePath"
+    }
+}
+
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $zipPath = Join-Path $OutputDirectory "academic-writer.zip"
 if (Test-Path -LiteralPath $zipPath) {
@@ -59,4 +72,25 @@ if (Test-Path -LiteralPath $zipPath) {
 # Archive the contents, not the parent directory, so SKILL.md is at the ZIP root.
 Compress-Archive -Path (Join-Path $packageRoot "*") -DestinationPath $zipPath -CompressionLevel Optimal -Force
 
+# Inspect the archive itself before declaring the build successful.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+try {
+    $entryNames = @($archive.Entries | ForEach-Object { $_.FullName })
+    foreach ($requiredEntry in @("SKILL.md", "agents/openai.yaml", "references/AGENTS.md")) {
+        if ($entryNames -notcontains $requiredEntry) {
+            throw "ZIP is missing required root entry: $requiredEntry"
+        }
+    }
+    if ($entryNames -match '^scholarly-research-writing-review/') {
+        throw "ZIP contains an unwanted parent directory; SKILL.md must be at the archive root."
+    }
+    $entryCount = $entryNames.Count
+}
+finally {
+    $archive.Dispose()
+}
+
+$file = Get-Item -LiteralPath $zipPath
 Write-Host "Built Academic Writer skill package: $zipPath"
+Write-Host "ZIP validation passed: $entryCount entries; $([math]::Round($file.Length / 1KB, 1)) KB."
