@@ -246,20 +246,44 @@
 
             <div id="start" class="mt-16">
                 <h2 class="text-2xl font-bold mb-2">Start from a real prompt</h2>
-                <p class="text-slate-400 text-sm mb-8">Pick a common task. The prompt below is copied directly from the patterns supported in the README and codebase.</p>
+                <p class="text-slate-400 text-sm mb-8">Choose a workflow to preview a ready-to-copy example. Each prompt invokes the relevant methodology and compliance gates.</p>
 
-                <div class="flex justify-center gap-4 mb-8">
-                    <button id="mode-draft" onclick="selectMode('draft')" class="mode-btn flex flex-col items-center justify-center gap-2 w-28 h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-8 max-w-4xl mx-auto">
+                    <button id="mode-draft" onclick="selectMode('draft')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
                         <i data-lucide="file-text" class="w-6 h-6 text-slate-200"></i>
                         <span class="text-xs font-medium text-slate-200">Drafting</span>
                     </button>
-                    <button id="mode-review" onclick="selectMode('review')" class="mode-btn flex flex-col items-center justify-center gap-2 w-28 h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                    <button id="mode-review" onclick="selectMode('review')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
                         <i data-lucide="search" class="w-6 h-6 text-slate-200"></i>
-                        <span class="text-xs font-medium text-slate-200">Review</span>
+                        <span class="text-xs font-medium text-slate-200">Manuscript Review</span>
                     </button>
-                    <button id="mode-slr" onclick="selectMode('slr')" class="mode-btn flex flex-col items-center justify-center gap-2 w-28 h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                    <button id="mode-slr" onclick="selectMode('slr')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
                         <i data-lucide="network" class="w-6 h-6 text-slate-200"></i>
                         <span class="text-xs font-medium text-slate-200">SLR / SMS</span>
+                    </button>
+                    <button id="mode-bibliometric" onclick="selectMode('bibliometric')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-slate-200"></i>
+                        <span class="text-xs font-medium text-slate-200">Bibliometric</span>
+                    </button>
+                    <button id="mode-gap" onclick="selectMode('gap')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                        <i data-lucide="target" class="w-6 h-6 text-slate-200"></i>
+                        <span class="text-xs font-medium text-slate-200">Research Gap</span>
+                    </button>
+                    <button id="mode-theory" onclick="selectMode('theory')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                        <i data-lucide="git-branch" class="w-6 h-6 text-slate-200"></i>
+                        <span class="text-xs font-medium text-slate-200">Theoretical Framework</span>
+                    </button>
+                    <button id="mode-synthesis" onclick="selectMode('synthesis')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                        <i data-lucide="library" class="w-6 h-6 text-slate-200"></i>
+                        <span class="text-xs font-medium text-slate-200">Literature Synthesis</span>
+                    </button>
+                    <button id="mode-article" onclick="selectMode('article')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                        <i data-lucide="file-search" class="w-6 h-6 text-slate-200"></i>
+                        <span class="text-xs font-medium text-slate-200">Article Analysis</span>
+                    </button>
+                    <button id="mode-reviewer" onclick="selectMode('reviewer')" class="mode-btn flex flex-col items-center justify-center gap-2 w-full min-h-24 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all focus:outline-none">
+                        <i data-lucide="messages-square" class="w-6 h-6 text-slate-200"></i>
+                        <span class="text-xs font-medium text-slate-200">Reviewer Response</span>
                     </button>
                 </div>
 
@@ -698,18 +722,48 @@
         const prompts = {
             draft: {
                 label: 'Section drafting prompt',
-                text: 'Use $academic-writer.\nWrite an Introduction for an Elsevier article in engineering.\nTopic: explainable AI for medical image diagnosis.\nUse British English.',
-                note: 'Matches the README usage pattern for section drafting.'
+                text: 'Use $academic-writer.\nWrite an Introduction for an Elsevier engineering article on explainable AI for medical image diagnosis.\nUse British English. Preserve a clear argument, evidence-led gap framing, and a defensible contribution. Apply the writing quality gates and relevant phrasebank/style guidance.',
+                note: 'Routes to section drafting, writing quality gates, phrasebank guidance, journal style, discipline, and self-review.'
             },
             review: {
                 label: 'Manuscript diagnosis prompt',
-                text: 'Use $academic-writer.\nReview my draft and tell me whether it is Q1-ready.\nIdentify the biggest weaknesses and what I should fix first.',
-                note: 'Matches the manuscript diagnosis workflow described in the README.'
+                text: 'Use $academic-writer.\nDiagnose my manuscript for Q1 WoS readiness. Assess the contribution, research design, methods, results, discussion, reporting, and writing quality.\nApply the manuscript diagnosis compliance gates. Rank issues by severity and distinguish confirmed weaknesses from matters that cannot be assessed from the supplied material. Do not imply a publication guarantee.',
+                note: 'Routes to manuscript diagnosis, Q1 readiness, evidence-based severity calibration, and final self-review.'
             },
             slr: {
                 label: 'Systematic review protocol prompt',
-                text: 'Use $academic-writer.\nDesign an SLR protocol on explainable AI for medical image diagnosis.\nUse Kitchenham, SEGRESS, and PRISMA reporting guidance. Apply the SLR compliance gates and distinguish protocol design from review execution.',
-                note: 'Uses the repository methodology stack and makes the distinction between protocol design and review execution explicit.'
+                text: 'Use $academic-writer.\nDesign an SLR or SMS protocol on explainable AI for medical image diagnosis.\nJustify the review type and research questions, then specify databases, search strings, eligibility criteria, screening, extraction, synthesis, and reporting guidance. Apply the SLR compliance gates. Mark planned stages as Proposed or Pending until they have actually been executed; do not invent search or screening counts.',
+                note: 'Routes to Kitchenham, SEGRESS/PRISMA where appropriate, source provenance, and SLR execution-state gates.'
+            },
+            bibliometric: {
+                label: 'Bibliometric analysis prompt',
+                text: 'Use $academic-writer.\nI am planning a bibliometric study on explainable AI in medical imaging. Develop a defensible research design and, when I provide the Scopus or Web of Science export, inspect its metadata before selecting performance-analysis and science-mapping techniques.\nApply the bibliometric compliance gates. Check whether cited references, keywords, author details, and other required fields are available for each proposed technique. Do not invent search counts, records, clusters, citation networks, or findings. Mark analyses as Pending or Blocked when the required data are unavailable.',
+                note: 'Routes to Donthu, Ozturk, and Passas methodology notes, source manifest, metadata sufficiency, technique fit, reproducibility, and bibliometric compliance gates.'
+            },
+            gap: {
+                label: 'Research gap and novelty validation prompt',
+                text: 'Use $academic-writer.\nEvaluate the proposed research gap for my study using the supplied papers and documented literature-search evidence.\nApply all seven gap-validation gates: evidence base, gap classification, problematization, study alignment, novelty calibration, citation traceability, and gap-to-contribution coherence. Distinguish a provisional gap from a validated gap. Do not claim that no previous study exists unless the search scope and evidence justify that claim.',
+                note: 'Routes to gap validation, literature evidence, novelty calibration, and writing quality gates.'
+            },
+            theory: {
+                label: 'Theoretical framework prompt',
+                text: 'Use $academic-writer.\nEvaluate and recommend a theoretical or conceptual framework for my study based on its research problem, research questions, constructs, hypotheses, and methodology.\nCompare plausible alternatives and apply the theoretical framework compliance gates. Explain construct relationships and study alignment. Do not select a theory merely because it is popular, and do not claim theoretical novelty without evidence.',
+                note: 'Routes to theoretical framework methodology, framework-fit gates, and gap validation where novelty is claimed.'
+            },
+            synthesis: {
+                label: 'Multi-paper literature synthesis prompt',
+                text: 'Use $academic-writer.\nSynthesize the research papers I provide on explainable AI for medical image diagnosis.\nBuild a traceable evidence matrix and compare research objectives, datasets, methods, evaluation measures, findings, and limitations. Preserve contradictory results and explain plausible differences in study context. Apply the literature synthesis compliance gates. Do not create artificial consensus or unsupported research gaps.',
+                note: 'Routes to multi-paper synthesis, cross-study comparability, contradiction handling, citation traceability, and gap validation when needed.'
+            },
+            article: {
+                label: 'Single-paper analysis prompt',
+                text: 'Use $academic-writer.\nAnalyse the attached research article. Extract its research problem, objectives, theoretical basis, methodology, dataset, evaluation measures, findings, limitations, and future work.\nApply the research article analysis compliance gates. Identify the page or section supporting each important claim, distinguish author-reported statements from your interpretation, and mark information that is not reported rather than guessing.',
+                note: 'Routes to single-paper extraction, source traceability, numerical accuracy, and stated-versus-inferred controls.'
+            },
+            reviewer: {
+                label: 'Reviewer response prompt',
+                text: 'Use $academic-writer.\nHelp me prepare a point-by-point response to the reviewers for my revised manuscript.\nMap every reviewer comment to the response, proposed manuscript change, and supporting evidence. Apply the reviewer response compliance gates. Do not claim that an experiment, figure, table, or manuscript revision has been completed unless I provide evidence that it has been done. Use page and line references only when verified.',
+                note: 'Routes to rebuttal patterns, reviewer response compliance, comment coverage, and verified revision tracking.'
             }
         };
 
