@@ -46,10 +46,12 @@ Read `AGENTS.md` first when the task is broad, high-stakes, or requires system-l
 - Perform an internal self-review pass before returning substantial outputs.
 - Perform an anti-AI cleanup pass before returning polished prose, diagnostics, syntheses, rebuttals, or submission-oriented revisions.
 - Ask at most one focused clarification question when missing information would materially change the output.
+- Load standards/module_compliance_framework.md for every substantial task and the specialist compliance gate mapped to the task.
+- Never label a stage Verified unless its source inputs, execution record, and output checks are inspectable.
 
 ## Phrasebank integration
 
-For every task that drafts or revises academic prose, read and apply `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries. The protocol governs rhetorical diagnosis, argument-first drafting, phrase adaptation, paragraph development, evidence integrity, and the final repetition check. Phrase libraries support expression; they are not sources of research evidence or sentence templates.
+For every task that drafts or revises academic prose, read and apply `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries. Apply `standards/writing_quality_gates.md` to all prose, phrasebank, rhetorical-move, style, discipline, and anti-AI module use. Phrase libraries support expression; they are not sources of research evidence or sentence templates.
 
 ## Default modules
 
@@ -57,6 +59,8 @@ For substantial academic work, always read:
 
 - `standards/q1_wos_readiness.md`
 - `standards/self_review_protocol.md`
+- `standards/module_compliance_framework.md`
+- `standards/writing_quality_gates.md`
 - `runtime/ambiguity_policy.md`
 
 For manuscript structuring, section ordering, and reviewer expectations, also read:
@@ -88,6 +92,7 @@ For introduction drafting, introduction revision, territory establishment, gap f
 For literature reviews, related work, thematic synthesis, contradiction mapping, or gap identification from multiple sources, read:
 
 - `workflows/literature_synthesizer.md`
+- `workflows/literature_synthesis_compliance_gates.md`
 - `phrases/literature_review.yml`
 - `phrases/critical_language.yml`
 - `phrases/comparison.yml`
@@ -101,6 +106,7 @@ For literature reviews, related work, thematic synthesis, contradiction mapping,
 For theoretical framework selection, conceptual framework construction, theory contribution framing, theoretical gaps, or framework-method alignment, read:
 
 - `methodology/theoretical_framework.md`
+- `methodology/theoretical_framework_compliance_gates.md`
 - `phrases/theoretical_framework.yml`
 - `rhetorical_moves/contribution_framing.md`
 - `rhetorical_moves/novelty_positioning.md`
@@ -162,6 +168,7 @@ Load these only when the wording task requires them:
 For requests such as "analyze this paper", "extract contributions", "summarize methods", or "build a literature table from one article", read:
 
 - `workflows/research_article_analyzer.md`
+- `workflows/research_article_analysis_compliance_gates.md`
 - `workflows/q1_paper_structure.md`
 
 ### Manuscript diagnosis
@@ -169,6 +176,7 @@ For requests such as "analyze this paper", "extract contributions", "summarize m
 For Q1-readiness review, publishability assessment, contribution critique, or structured editorial-style diagnosis, read:
 
 - `workflows/manuscript_diagnosis.md`
+- `workflows/manuscript_diagnosis_compliance_gates.md`
 - `workflows/q1_paper_structure.md`
 - `methodology/theoretical_framework.md`
 - `methodology/gap_validation.md`
@@ -183,6 +191,7 @@ For rebuttals, response letters, point-by-point replies, or revision-cover expla
 - `reviewer_response/minor_revision.md`
 - `reviewer_response/rebuttal_patterns.md`
 - `reviewer_response/reviewer_tone.md`
+- `reviewer_response/compliance_gates.md`
 - `phrases/reviewer_response.yml`
 
 ### Systematic review and tertiary-study work
@@ -190,6 +199,8 @@ For rebuttals, response letters, point-by-point replies, or revision-cover expla
 For SLR, SMS, tertiary review, Kitchenham, SEGRESS, PRISMA, review protocol design, review questions, search-string planning, or evidence-synthesis workflow design, read:
 
 - `methodology/slr_kitchenham.md`
+- `methodology/slr_compliance_gates.md`
+- `standards/module_compliance_framework.md`
 - `methodology/source_manifest.yml`
 - `METHODOLOGY_SOURCES.md`
 
@@ -224,6 +235,8 @@ Never imply that a review stage was executed merely because a protocol or plan w
 For bibliometric analysis, science mapping, co-citation, bibliographic coupling, keyword co-occurrence, Web of Science or Scopus export planning, or VOSviewer/Bibliometrix-oriented study design, read:
 
 - `methodology/bibliometric_analysis.md`
+- `methodology/bibliometric_compliance_gates.md`
+- `standards/module_compliance_framework.md`
 - `methodology/source_manifest.yml`
 - `METHODOLOGY_SOURCES.md`
 

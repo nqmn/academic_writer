@@ -17,6 +17,8 @@ Unless the user explicitly disables it, the agent should:
 - keep anti-AI controls enabled
 - keep the Q1 WoS readiness standard enabled
 - keep the self-review protocol enabled
+- load `standards/module_compliance_framework.md` for every substantial task
+- load `standards/writing_quality_gates.md` for all prose and overlay use
 - before drafting or revising academic prose, load `phrases/phrasebank_usage_protocol.md` and apply it before selecting section-specific phrase libraries
 - keep gap validation enabled when the task involves novelty or gap framing
 - use the manifest defaults when style or spelling is unspecified
@@ -153,6 +155,7 @@ Triggers:
 Load:
 
 - `workflows/research_article_analyzer.md`
+- `workflows/research_article_analysis_compliance_gates.md`
 
 ### Multi-paper synthesis
 
@@ -168,6 +171,7 @@ Triggers:
 Load:
 
 - `workflows/literature_synthesizer.md`
+- `workflows/literature_synthesis_compliance_gates.md`
 
 ### Manuscript diagnosis
 
@@ -183,6 +187,7 @@ Triggers:
 Load:
 
 - `workflows/manuscript_diagnosis.md`
+- `workflows/manuscript_diagnosis_compliance_gates.md`
 
 ## Methodology routing
 
@@ -205,6 +210,7 @@ Load:
 
 - `methodology/slr_kitchenham.md`
 - `methodology/slr_compliance_gates.md`
+- `standards/module_compliance_framework.md`
 - `methodology/source_manifest.yml`
 - relevant local Kitchenham, PRISMA, and SEGRESS notes
 
@@ -235,8 +241,19 @@ Triggers:
 Load:
 
 - `methodology/bibliometric_analysis.md`
+- `methodology/bibliometric_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- `standards/module_compliance_framework.md`
 
 Interpret `savedrecs.txt` or similar Web of Science export files as a strong routing signal for bibliometric work when the request is about field mapping, citation structure, keywords, or network analysis.
+
+### Theoretical framework
+
+Load when selecting or constructing a theoretical or conceptual framework:
+
+- `methodology/theoretical_framework.md`
+- `methodology/theoretical_framework_compliance_gates.md`
+- `methodology/gap_validation.md` when a theoretical gap or novelty claim is made
 
 ### Gap validation
 
@@ -266,6 +283,8 @@ Load by default:
 
 - `standards/q1_wos_readiness.md`
 - `standards/self_review_protocol.md`
+- `standards/module_compliance_framework.md`
+- `standards/writing_quality_gates.md`
 
 Relax them only when the user explicitly requests a rough draft, brainstorming notes, a lower-tier target, or a non-submission-grade output.
 
@@ -311,6 +330,7 @@ Load:
 - `reviewer_response/major_revision.md`
 - `reviewer_response/rebuttal_patterns.md`
 - `reviewer_response/reviewer_tone.md`
+- `reviewer_response/compliance_gates.md`
 
 ### Presentation mode
 
