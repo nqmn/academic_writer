@@ -18,6 +18,10 @@ module_groups:
     - standards/module_compliance_framework.md
     - standards/writing_quality_gates.md
   compliance_gates:
+    - research_intelligence/evidence_integrity_compliance_gates.md
+    - methodology/statistical_compliance_gates.md
+    - workflows/citation_integrity_compliance_gates.md
+    - workflows/reviewer_panel_compliance_gates.md
     - standards/module_compliance_framework.md
     - standards/writing_quality_gates.md
     - methodology/slr_compliance_gates.md
@@ -82,10 +86,15 @@ module_groups:
     - reviewer_response/compliance_gates.md
   workflows:
     - workflows/research_article_analyzer.md
+    - workflows/statistical_results_interpreter.md
+    - workflows/citation_integrity_audit.md
+    - workflows/reviewer_panel.md
     - workflows/literature_synthesizer.md
     - workflows/manuscript_diagnosis.md
     - workflows/q1_paper_structure.md
   methodology:
+    - methodology/statistical_analysis.md
+    - methodology/statistical_compliance_gates.md
     - methodology/slr_kitchenham.md
     - methodology/slr_compliance_gates.md
     - methodology/bibliometric_analysis.md
@@ -94,6 +103,12 @@ module_groups:
     - methodology/theoretical_framework.md
     - methodology/theoretical_framework_compliance_gates.md
     - methodology/source_manifest.yml
+  research_intelligence:
+    - research_intelligence/source_discovery.md
+    - research_intelligence/search_strategy.md
+    - research_intelligence/claim_evidence_matching.md
+    - research_intelligence/research_question_design.md
+    - research_intelligence/evidence_integrity_compliance_gates.md
   disciplines:
     - disciplines/engineering.md
     - disciplines/medicine.md
@@ -115,6 +130,9 @@ routing_defaults:
   validate_gap_claims_by_default: true
   apply_module_compliance_framework_by_default: true
   require_specialist_gate_for_routed_workflows: true
+  require_search_provenance_by_default: true
+  require_statistical_claim_calibration_by_default: true
+  require_citation_integrity_when_references_are_present: true
 selection_rules:
   introduction:
     required_modules:
@@ -152,7 +170,28 @@ selection_rules:
       - standards/writing_quality_gates.md
       - phrases/conclusion.yml
       - rhetorical_moves/contribution_framing.md
-special_modes:
+  research_discovery:
+    additional_modules:
+      - research_intelligence/source_discovery.md
+      - research_intelligence/evidence_integrity_compliance_gates.md
+      - research_intelligence/search_strategy.md
+      - research_intelligence/claim_evidence_matching.md
+      - methodology/gap_validation.md
+  statistical_analysis:
+    additional_modules:
+      - methodology/statistical_analysis.md
+      - methodology/statistical_compliance_gates.md
+      - standards/writing_quality_gates.md
+  citation_integrity:
+    additional_modules:
+      - workflows/citation_integrity_audit.md
+      - workflows/citation_integrity_compliance_gates.md
+      - research_intelligence/claim_evidence_matching.md
+  reviewer_panel:
+    additional_modules:
+      - workflows/reviewer_panel.md
+      - workflows/reviewer_panel_compliance_gates.md
+  special_modes:
   presentation:
     additional_modules:
       - standards/writing_quality_gates.md
