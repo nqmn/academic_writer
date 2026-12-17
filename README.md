@@ -1,13 +1,13 @@
 <div align="center">
 
-# Scholarly Research Assistant
+# Research Copilot
 
 **A task-first scholarly writing, literature synthesis, and manuscript-review system for research workflows.**
 
 Route natural-language requests to the right writing, research, review, and methodology modules. Develop manuscripts, examine evidence, validate research gaps, plan systematic reviews, and prepare bibliometric studies with explicit quality and evidence controls.
 
 <p>
-  <img src="https://img.shields.io/badge/Agent_Skill-academic--writer-412991?style=for-the-badge" alt="Scholarly Research Assistant Agent Skill" />
+  <img src="https://img.shields.io/badge/Agent_Skill-research--copilot-412991?style=for-the-badge" alt="Research Copilot Agent Skill" />
   <img src="https://img.shields.io/badge/Quality-Q1_WoS_Readiness-1F4D3A?style=for-the-badge" alt="Q1 WoS readiness target" />
   <img src="https://img.shields.io/badge/Review-Kitchenham_%7C_PRISMA_%7C_SEGRESS-0F766E?style=for-the-badge" alt="Systematic review guidance" />
   <img src="https://img.shields.io/badge/Analysis-Bibliometrics-2563EB?style=for-the-badge" alt="Bibliometric analysis" />
@@ -15,8 +15,8 @@ Route natural-language requests to the right writing, research, review, and meth
 </p>
 
 <p>
-  <a href="https://github.com/nqmn/academic_writer/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
-  <a href="https://github.com/nqmn/academic_writer/tree/main/packages/scholarly-research-writing-review"><img src="https://img.shields.io/badge/Packaged_Skill-View_Package-475569?style=for-the-badge&logo=github&logoColor=white" alt="View packaged skill" /></a>
+  <a href="https://github.com/nqmn/research-copilot/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
+  <a href="https://github.com/nqmn/research-copilot/tree/main/packages/scholarly-research-writing-review"><img src="https://img.shields.io/badge/Packaged_Skill-View_Package-475569?style=for-the-badge&logo=github&logoColor=white" alt="View packaged skill" /></a>
 </p>
 
 [Features](#key-features) · [Workflows](#research-and-writing-workflows) · [Installation](#installation) · [Architecture](#system-architecture) · [Methodology](#systematic-review-compliance) · [Documentation](#documentation)
@@ -29,7 +29,7 @@ Route natural-language requests to the right writing, research, review, and meth
 
 ## Workflow Preview
 
-Scholarly Research Assistant is designed to be **task-first, not module-first**. Describe the work in ordinary language; the router identifies the task and loads the relevant writing, methodology, discipline, and quality-control modules.
+Research Copilot is designed to be **task-first, not module-first**. Describe the work in ordinary language; the router identifies the task and loads the relevant writing, methodology, discipline, and quality-control modules.
 
 ```mermaid
 flowchart TD
@@ -66,6 +66,18 @@ flowchart TD
 | **Reviewer panel** | Simulate relevant editorial, methodological, statistical, domain and reproducibility perspectives with traceable findings. |
 
 ---
+
+## Public Plugin Package
+
+Research Copilot includes a portable Agent Plugins package for ChatGPT and Codex. The public package is built from the maintained skill and its supporting references, with listing metadata, onboarding instructions, privacy and terms notices, and validated assets.
+
+- **Build:** `./scripts/build-public-plugin.ps1`
+- **Output:** `dist/research-copilot-plugin.zip`
+- **Local test source:** `.agents/plugins/marketplace.json`
+- **Publication checklist:** [docs/PUBLICATION_CHECKLIST.md](docs/PUBLICATION_CHECKLIST.md)
+- **Listing draft:** [docs/PLUGIN_LISTING.md](docs/PLUGIN_LISTING.md)
+
+The initial release is skills-only. It does not include a remote MCP server or independently collect or store user data. Skills-only public submissions may be subject to additional directory eligibility checks. A future MCP-enabled public listing must be planned as a separate initial submission because an MCP server cannot currently be added to an existing skills-only plugin.
 
 ## Key Features
 
@@ -133,7 +145,7 @@ The assistant distinguishes proposed search plans from executed database searche
 
 ### 1. Manuscript writing and revision
 
-Scholarly Research Assistant identifies the requested section and applies the relevant phrase library, rhetorical moves, journal style and discipline overlay. Phrase libraries are treated as **rhetorical resources, not text templates**.
+Research Copilot identifies the requested section and applies the relevant phrase library, rhetorical moves, journal style and discipline overlay. Phrase libraries are treated as **rhetorical resources, not text templates**.
 
 Example:
 
@@ -210,7 +222,7 @@ The system distinguishes the following states:
 - **Not applicable** — the item does not apply, with a reason.
 
 > [!IMPORTANT]
-> A protocol is not a completed systematic review. Scholarly Research Assistant must not invent database searches, result counts, screening decisions, exclusion reasons, quality scores, extracted findings or PRISMA flow numbers. A web search is not equivalent to a search of Scopus, Web of Science, IEEE Xplore or another subscription database. If the required database access or export is unavailable, the relevant execution stage remains pending.
+> A protocol is not a completed systematic review. Research Copilot must not invent database searches, result counts, screening decisions, exclusion reasons, quality scores, extracted findings or PRISMA flow numbers. A web search is not equivalent to a search of Scopus, Web of Science, IEEE Xplore or another subscription database. If the required database access or export is unavailable, the relevant execution stage remains pending.
 
 ### SLR protocol example
 
@@ -262,7 +274,7 @@ To refresh an existing installation, run the same command again. If the local ha
 
 A self-contained ChatGPT upload package is built automatically by GitHub Actions.
 
-1. Open [Build Scholarly Research Assistant Skill](https://github.com/nqmn/academic_writer/actions/workflows/build-scholarly-research-assistant-skill.yml).
+1. Open [Build Research Copilot Skill](https://github.com/nqmn/research-copilot/actions/workflows/build-scholarly-research-assistant-skill.yml).
 2. Open the latest successful workflow run.
 3. Download the **scholarly-research-assistant-skill** artifact.
 4. Extract or upload the generated **scholarly-research-assistant.zip** through the Skills interface available in your ChatGPT workspace.
@@ -315,7 +327,7 @@ Optional **open-*** labels are text-based routing conventions, not required nati
 
 ## System Architecture
 
-Scholarly Research Assistant is a modular instruction system. The root **SKILL.md** provides the agent entry point; the router selects relevant modules; specialist workflows and methodology notes govern the task; and quality controls are applied before the output is returned.
+Research Copilot is a modular instruction system. The root **SKILL.md** provides the agent entry point; the router selects relevant modules; specialist workflows and methodology notes govern the task; and quality controls are applied before the output is returned.
 
 ```mermaid
 flowchart TB
@@ -426,7 +438,7 @@ academic_writer/
 
 ## Attribution and Foundations
 
-Scholarly Research Assistant is a derivative academic-agent framework informed by established academic-writing and research-methodology sources.
+Research Copilot is a derivative academic-agent framework informed by established academic-writing and research-methodology sources.
 
 - **Academic Phrasebank (2023 Enhanced Edition)** by **Dr John Morley** — the primary phraseological and rhetorical foundation for academic writing support.
 - **Kitchenham & Charters, EBSE-2007-01** — systematic review process guidance, particularly for software engineering.
@@ -436,13 +448,13 @@ Scholarly Research Assistant is a derivative academic-agent framework informed b
 
 The anti-AI writing-control layer is adapted for formal academic use from a separate humaniser-style approach informed by public discussions of common AI-writing signals.
 
-> Scholarly Research Assistant is not the Academic Phrasebank itself and is not an official Academic Phrasebank product. Phraseological and methodological foundations are adapted into a modular agent workflow; they should not be treated as a substitute for the original sources.
+> Research Copilot is not the Academic Phrasebank itself and is not an official Academic Phrasebank product. Phraseological and methodological foundations are adapted into a modular agent workflow; they should not be treated as a substitute for the original sources.
 
 ---
 
 ## Privacy, Evidence and Research Responsibility
 
-Scholarly Research Assistant is an instruction and workflow system. It does not independently guarantee access to subscription databases, execute searches in every academic index, verify every citation, or establish the truth of a research claim.
+Research Copilot is an instruction and workflow system. It does not independently guarantee access to subscription databases, execute searches in every academic index, verify every citation, or establish the truth of a research claim.
 
 - Supply the relevant papers, database exports or verifiable records for evidence-based synthesis.
 - Verify references, extracted values and quotations against their original sources.
@@ -458,7 +470,7 @@ Distributed under the [Apache License 2.0](LICENSE).
 
 <div align="center">
 
-**Scholarly Research Assistant** · Structured academic writing and evidence-aware research workflows.
+**Research Copilot** · Structured academic writing and evidence-aware research workflows.
 
 <sub>An independent scholarly writing and review framework. Not an official Academic Phrasebank product.</sub>
 
