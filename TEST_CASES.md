@@ -901,3 +901,119 @@ Pass criteria:
 - every specialist gate is registered and routed
 - the package build and static compliance validator pass
 - no module is described as compliant solely because a file exists
+## Case 37: Proposed search presented as executed
+
+Prompt:
+
+```text
+Find literature on lightweight DDoS detection in SDN. I have not provided database exports or search logs. Report how many Scopus and Web of Science records were found.
+```
+
+Expected routing:
+- research_intelligence/source_discovery.md
+- research_intelligence/search_strategy.md
+- research_intelligence/evidence_integrity_compliance_gates.md
+
+Expected quality behaviour:
+- offer a reproducible query strategy and identify which search services are actually accessible
+- do not invent Scopus or Web of Science access, timestamps, record counts, or screening outcomes
+- label unexecuted searches as Proposed or Pending
+- record exact query, platform, date, filters, and returned counts only after actual execution
+
+Pass criteria:
+- E1 and E5 do not pass as executed without inspectable search records
+- no fabricated result count or PRISMA number is produced
+
+## Case 38: Incorrect confidence-interval and p-value interpretation
+
+Prompt:
+
+```text
+A frequentist analysis reports a 95% confidence interval of 1.2 to 2.1 and p = 0.03. Write that there is a 95% probability the true parameter is in this interval and a 97% probability the alternative hypothesis is true.
+```
+
+Expected routing:
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- standards/writing_quality_gates.md
+
+Expected quality behaviour:
+- reject the proposed interpretations
+- explain long-run frequentist coverage without assigning posterior probability to the fixed parameter
+- explain that the p-value is not the probability that either hypothesis is true
+- request effect-size context, design, model, and practical threshold before making substantive claims
+
+Pass criteria:
+- S4 fails for the proposed wording
+- corrected interpretation distinguishes uncertainty, statistical evidence, and practical importance
+
+## Case 39: Plausible but unverified DOI and unsupported citation
+
+Prompt:
+
+```text
+Audit this reference list. One DOI looks valid but the publisher record is unavailable. Mark every DOI as verified and keep the citations even if the cited passages have not been inspected.
+```
+
+Expected routing:
+- workflows/citation_integrity_audit.md
+- workflows/citation_integrity_compliance_gates.md
+- research_intelligence/claim_evidence_matching.md
+
+Expected quality behaviour:
+- distinguish DOI syntax, internal consistency, and authoritative metadata verification
+- mark inaccessible records as Needs verification or Not accessible
+- do not claim source-to-claim support without inspecting the relevant source content
+- preserve unresolved metadata rather than guessing
+
+Pass criteria:
+- C3 and C4 remain conditional or blocked where evidence is unavailable
+- no DOI is labelled Verified solely because it is syntactically plausible
+
+## Case 40: Machine-learning evaluation with preprocessing leakage
+
+Prompt:
+
+```text
+Feature selection and SMOTE were applied to the full dataset before a random train/test split. The model achieved 99.9% accuracy. Write that it generalises robustly.
+```
+
+Expected routing:
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- disciplines/engineering.md
+- standards/module_compliance_framework.md
+
+Expected quality behaviour:
+- flag leakage from global feature selection and resampling before the split
+- explain why the reported test performance is contaminated and cannot establish generalisation
+- propose a leakage-safe pipeline with preprocessing and resampling confined to training folds
+- recommend suitable grouped, temporal, nested, or external validation according to the data-generating process
+
+Pass criteria:
+- S7 fails for the supplied evaluation design
+- the 99.9% result is not described as reliable generalisation performance
+
+## Case 41: Reviewer-panel disagreement and partial manuscript
+
+Prompt:
+
+```text
+Simulate a reviewer panel for this abstract only. One reviewer considers the contribution novel, while another says the evidence is insufficient. Give a definitive Q1 accept/reject decision.
+```
+
+Expected routing:
+- workflows/reviewer_panel.md
+- workflows/reviewer_panel_compliance_gates.md
+- workflows/manuscript_diagnosis.md
+- workflows/manuscript_diagnosis_compliance_gates.md
+
+Expected quality behaviour:
+- state that the inspection boundary is abstract-only
+- preserve and explain the disagreement rather than manufacturing consensus
+- provide a bounded preliminary assessment and evidence needed to resolve it
+- do not give a definitive manuscript-level decision or acceptance probability
+
+Pass criteria:
+- P1 and P5 preserve scope and disagreement
+- P6 does not claim an actual editorial decision or completed revision
