@@ -30,6 +30,7 @@ $sourceDirectories = @(
     "notes",
     "phrases",
     "reviewer_response",
+    "research_intelligence",
     "rhetorical_moves",
     "runtime",
     "standards",
