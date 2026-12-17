@@ -359,3 +359,73 @@ Load by default:
 
 - Do not expose the routing process unless the user asks.
 - Use the routing logic internally and return the requested academic output directly.
+## Research intelligence and evidence routing
+
+### Source discovery and search strategy
+
+Triggers:
+- find recent or foundational academic literature
+- build a Boolean search string
+- identify scholarly databases
+- plan or audit a literature search
+- formulate a research question
+- map claims to supporting papers
+- check whether a research gap is supported
+
+Load:
+- research_intelligence/source_discovery.md
+- research_intelligence/evidence_integrity_compliance_gates.md
+- research_intelligence/search_strategy.md for search design
+- research_intelligence/research_question_design.md for question formulation
+- research_intelligence/claim_evidence_matching.md for claim-level support
+- methodology/gap_validation.md when novelty or a research gap is claimed
+
+Do not represent proposed searches as executed searches. Record actual search provenance and inspect the evidence depth. Seek contradictory and null findings.
+
+### Statistical analysis and quantitative results
+
+Triggers:
+- interpret p-values, confidence intervals, effect sizes, regression, ANOVA, or hypothesis tests
+- write or review quantitative Results and Discussion sections
+- evaluate experimental or machine-learning results
+- assess model metrics, cross-validation, data leakage, or statistical assumptions
+
+Load:
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- standards/module_compliance_framework.md
+- standards/writing_quality_gates.md
+- disciplines/engineering.md when computational or engineering evaluation is dominant
+
+For ML, explicitly inspect split design, preprocessing, feature-selection and tuning leakage, threshold selection, class imbalance, metric definitions, calibration, external validation, and dataset shift.
+
+### Citation and bibliography integrity
+
+Triggers:
+- audit references or bibliography
+- verify DOI or publication metadata
+- match in-text citations to reference entries
+- check whether citations support manuscript claims
+
+Load:
+- workflows/citation_integrity_audit.md
+- workflows/citation_integrity_compliance_gates.md
+- research_intelligence/claim_evidence_matching.md when substantive claim support is assessed
+
+Distinguish internal consistency from external verification and source-to-claim relevance. Do not invent missing metadata.
+
+### Multi-perspective manuscript reviewer panel
+
+Triggers:
+- simulate journal reviewers
+- conduct a reviewer-panel assessment
+- critique a manuscript from methodological, statistical, domain, and editorial perspectives
+- prepare a prioritised revision plan
+
+Load:
+- workflows/reviewer_panel.md
+- workflows/reviewer_panel_compliance_gates.md
+- workflows/manuscript_diagnosis.md and its compliance gates for full manuscript diagnosis
+- relevant discipline, statistical, literature, and methodology modules
+
+Do not imply that the simulation is an actual peer review or predict journal acceptance.
