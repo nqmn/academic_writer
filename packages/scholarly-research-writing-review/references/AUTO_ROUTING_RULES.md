@@ -17,6 +17,9 @@ Unless the user explicitly disables it, the agent should:
 - keep anti-AI controls enabled
 - keep the Q1 WoS readiness standard enabled
 - keep the self-review protocol enabled
+- load `standards/module_compliance_framework.md` for every substantial task
+- load `standards/writing_quality_gates.md` for all prose and overlay use
+- before drafting or revising academic prose, load `phrases/phrasebank_usage_protocol.md` and apply it before selecting section-specific phrase libraries
 - keep gap validation enabled when the task involves novelty or gap framing
 - use the manifest defaults when style or spelling is unspecified
 - ask follow-up questions only when the missing information would materially change the output
@@ -152,6 +155,7 @@ Triggers:
 Load:
 
 - `workflows/research_article_analyzer.md`
+- `workflows/research_article_analysis_compliance_gates.md`
 
 ### Multi-paper synthesis
 
@@ -167,6 +171,7 @@ Triggers:
 Load:
 
 - `workflows/literature_synthesizer.md`
+- `workflows/literature_synthesis_compliance_gates.md`
 
 ### Manuscript diagnosis
 
@@ -182,6 +187,7 @@ Triggers:
 Load:
 
 - `workflows/manuscript_diagnosis.md`
+- `workflows/manuscript_diagnosis_compliance_gates.md`
 
 ## Methodology routing
 
@@ -204,6 +210,7 @@ Load:
 
 - `methodology/slr_kitchenham.md`
 - `methodology/slr_compliance_gates.md`
+- `standards/module_compliance_framework.md`
 - `methodology/source_manifest.yml`
 - relevant local Kitchenham, PRISMA, and SEGRESS notes
 
@@ -234,8 +241,19 @@ Triggers:
 Load:
 
 - `methodology/bibliometric_analysis.md`
+- `methodology/bibliometric_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- `standards/module_compliance_framework.md`
 
 Interpret `savedrecs.txt` or similar Web of Science export files as a strong routing signal for bibliometric work when the request is about field mapping, citation structure, keywords, or network analysis.
+
+### Theoretical framework
+
+Load when selecting or constructing a theoretical or conceptual framework:
+
+- `methodology/theoretical_framework.md`
+- `methodology/theoretical_framework_compliance_gates.md`
+- `methodology/gap_validation.md` when a theoretical gap or novelty claim is made
 
 ### Gap validation
 
@@ -265,6 +283,8 @@ Load by default:
 
 - `standards/q1_wos_readiness.md`
 - `standards/self_review_protocol.md`
+- `standards/module_compliance_framework.md`
+- `standards/writing_quality_gates.md`
 
 Relax them only when the user explicitly requests a rough draft, brainstorming notes, a lower-tier target, or a non-submission-grade output.
 
@@ -310,6 +330,7 @@ Load:
 - `reviewer_response/major_revision.md`
 - `reviewer_response/rebuttal_patterns.md`
 - `reviewer_response/reviewer_tone.md`
+- `reviewer_response/compliance_gates.md`
 
 ### Presentation mode
 
@@ -338,3 +359,73 @@ Load by default:
 
 - Do not expose the routing process unless the user asks.
 - Use the routing logic internally and return the requested academic output directly.
+## Research intelligence and evidence routing
+
+### Source discovery and search strategy
+
+Triggers:
+- find recent or foundational academic literature
+- build a Boolean search string
+- identify scholarly databases
+- plan or audit a literature search
+- formulate a research question
+- map claims to supporting papers
+- check whether a research gap is supported
+
+Load:
+- research_intelligence/source_discovery.md
+- research_intelligence/evidence_integrity_compliance_gates.md
+- research_intelligence/search_strategy.md for search design
+- research_intelligence/research_question_design.md for question formulation
+- research_intelligence/claim_evidence_matching.md for claim-level support
+- methodology/gap_validation.md when novelty or a research gap is claimed
+
+Do not represent proposed searches as executed searches. Record actual search provenance and inspect the evidence depth. Seek contradictory and null findings.
+
+### Statistical analysis and quantitative results
+
+Triggers:
+- interpret p-values, confidence intervals, effect sizes, regression, ANOVA, or hypothesis tests
+- write or review quantitative Results and Discussion sections
+- evaluate experimental or machine-learning results
+- assess model metrics, cross-validation, data leakage, or statistical assumptions
+
+Load:
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- standards/module_compliance_framework.md
+- standards/writing_quality_gates.md
+- disciplines/engineering.md when computational or engineering evaluation is dominant
+
+For ML, explicitly inspect split design, preprocessing, feature-selection and tuning leakage, threshold selection, class imbalance, metric definitions, calibration, external validation, and dataset shift.
+
+### Citation and bibliography integrity
+
+Triggers:
+- audit references or bibliography
+- verify DOI or publication metadata
+- match in-text citations to reference entries
+- check whether citations support manuscript claims
+
+Load:
+- workflows/citation_integrity_audit.md
+- workflows/citation_integrity_compliance_gates.md
+- research_intelligence/claim_evidence_matching.md when substantive claim support is assessed
+
+Distinguish internal consistency from external verification and source-to-claim relevance. Do not invent missing metadata.
+
+### Multi-perspective manuscript reviewer panel
+
+Triggers:
+- simulate journal reviewers
+- conduct a reviewer-panel assessment
+- critique a manuscript from methodological, statistical, domain, and editorial perspectives
+- prepare a prioritised revision plan
+
+Load:
+- workflows/reviewer_panel.md
+- workflows/reviewer_panel_compliance_gates.md
+- workflows/manuscript_diagnosis.md and its compliance gates for full manuscript diagnosis
+- relevant discipline, statistical, literature, and methodology modules
+
+Do not imply that the simulation is an actual peer review or predict journal acceptance.
