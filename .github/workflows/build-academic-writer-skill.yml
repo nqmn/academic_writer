@@ -24,9 +24,13 @@ on:
       - "standards/**"
       - "styles/**"
       - "workflows/**"
+      - "research_intelligence/**"
       - "packages/scholarly-research-writing-review/**"
       - "scripts/**"
-      - ".github/workflows/build-scholarly-research-assistant-skill.yml"
+      - ".github/workflows/build-academic-writer-skill.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
