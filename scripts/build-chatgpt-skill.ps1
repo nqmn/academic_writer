@@ -26,8 +26,8 @@ if (-not (Test-Path -LiteralPath $agentMetadata)) {
 }
 
 $skillText = Get-Content -LiteralPath $skillFile -Raw
-if ($skillText -notmatch '(?m)^name:\s*scholarly-research-assistant\s*$') {
-    throw "Packaged SKILL.md must declare name: scholarly-research-assistant."
+if ($skillText -notmatch '(?m)^name:\s*research-copilot\s*$') {
+    throw "Packaged SKILL.md must declare name: research-copilot."
 }
 
 $requiredFiles = @(
@@ -93,7 +93,7 @@ foreach ($relativePath in $referencePaths) {
 }
 
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-$zipPath = Join-Path $OutputDirectory "scholarly-research-assistant.zip"
+$zipPath = Join-Path $OutputDirectory "research-copilot.zip"
 if (Test-Path -LiteralPath $zipPath) {
     Remove-Item -LiteralPath $zipPath -Force
 }
@@ -121,5 +121,5 @@ finally {
 }
 
 $file = Get-Item -LiteralPath $zipPath
-Write-Host "Built Scholarly Research Assistant skill package: $zipPath"
+Write-Host "Built Research Copilot skill package: $zipPath"
 Write-Host "ZIP validation passed: $entryCount entries; $([math]::Round($file.Length / 1KB, 1)) KB."
