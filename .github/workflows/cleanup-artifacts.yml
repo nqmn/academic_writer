@@ -1,0 +1,123 @@
+name: One-time approved Actions artifact cleanup
+
+on:
+  push:
+    branches:
+      - maintenance/actions-artifact-cleanup-20261217
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/maintenance/actions-artifact-cleanup-20261217'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: research-copilot-approved-artifact-cleanup
+      cancel-in-progress: false
+    steps:
+      - name: Delete artifacts from completed runs; skip active workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          repository = os.environ["REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          current_run = int(os.environ["CURRENT_RUN_ID"])
+          api_root = "https://api.github.com"
+
+          def api(method, path):
+              request = Request(
+                  api_root + path,
+                  method=method,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": "Bearer " + token,
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              try:
+                  with urlopen(request, timeout=30) as response:
+                      raw = response.read()
+                      return json.loads(raw.decode("utf-8")) if raw else None
+              except HTTPError as error:
+                  if method == "DELETE" and error.code == 404:
+                      return None
+                  detail = error.read().decode("utf-8", "replace")
+                  raise RuntimeError(f"{method} {path}: HTTP {error.code}: {detail}") from error
+
+          artifacts = []
+          page = 1
+          while True:
+              payload = api("GET", f"/repos/{repository}/actions/artifacts?per_page=100&page={page}")
+              batch = payload.get("artifacts", [])
+              artifacts.extend(batch)
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          run_status = {}
+          deleted_count = 0
+          deleted_bytes = 0
+          skipped_active = 0
+          skipped_unknown = 0
+
+          for artifact in artifacts:
+              artifact_id = artifact["id"]
+              run_id = (artifact.get("workflow_run") or {}).get("id")
+              if not run_id:
+                  skipped_unknown += 1
+                  print(f"SKIP artifact {artifact_id}: no workflow-run identity", flush=True)
+                  continue
+              if int(run_id) == current_run:
+                  skipped_active += 1
+                  continue
+              if run_id not in run_status:
+                  try:
+                      run = api("GET", f"/repos/{repository}/actions/runs/{run_id}")
+                      run_status[run_id] = run.get("status") if run else None
+                  except RuntimeError as error:
+                      print(f"SKIP run {run_id}: status could not be verified ({error})", flush=True)
+                      run_status[run_id] = None
+              status = run_status[run_id]
+              if status != "completed":
+                  if status in ("queued", "in_progress", "waiting", "requested", "pending"):
+                      skipped_active += 1
+                  else:
+                      skipped_unknown += 1
+                  print(f"SKIP artifact {artifact_id}: parent run {run_id} status={status}", flush=True)
+                  continue
+
+              api("DELETE", f"/repos/{repository}/actions/artifacts/{artifact_id}")
+              deleted_count += 1
+              deleted_bytes += int(artifact.get("size_in_bytes", 0))
+              print(
+                  f"DELETED artifact={artifact_id} name={artifact.get('name')} "
+                  f"size={artifact.get('size_in_bytes', 0)} run={run_id}",
+                  flush=True,
+              )
+              time.sleep(0.05)
+
+          remaining = api("GET", f"/repos/{repository}/actions/artifacts?per_page=100")
+          remaining_count = int(remaining.get("total_count", 0))
+          summary = (
+              f"Deleted {deleted_count} artifacts from completed runs "
+              f"({deleted_bytes:,} bytes; {deleted_bytes / (1024 ** 2):.2f} MiB). "
+              f"Skipped {skipped_active} active-run artifacts and {skipped_unknown} "
+              f"artifacts whose run status could not be verified. "
+              f"Remaining artifact count: {remaining_count}."
+          )
+          print(summary, flush=True)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("## Approved artifact cleanup\n\n" + summary + "\n")
+          PY
