@@ -15,7 +15,7 @@ It intentionally has no MCP server, OAuth flow, external API connection, user ac
 - [ ] Merge the plugin packaging changes into `main`.
 - [ ] Confirm the canonical repository URL is `https://github.com/nqmn/research-copilot`.
 - [ ] Run `./scripts/build-public-plugin.ps1` and inspect `dist/research-copilot-plugin.zip`.
-- [ ] Install and test the local plugin using `.agents/plugins/marketplace.json` in the ChatGPT desktop app.
+- [ ] Run `./scripts/build-public-plugin.ps1` first, then install and test the generated `dist/research-copilot-plugin` folder using `.agents/plugins/marketplace.json` in the ChatGPT desktop app.
 - [ ] Review all skill-scan findings after uploading the ZIP.
 - [ ] Complete the intellectual-property and third-party-source audit in `THIRD_PARTY_NOTICES.md`; resolve every uncertain passage before public submission.
 - [ ] Confirm the privacy notice, terms, support link, logo, and listing description are publicly accessible.
