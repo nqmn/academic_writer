@@ -8,7 +8,7 @@
       "name": "research-copilot",
       "source": {
         "source": "local",
-        "path": "./plugins/research-copilot"
+        "path": "./dist/research-copilot-plugin"
       },
       "policy": {
         "installation": "AVAILABLE",
