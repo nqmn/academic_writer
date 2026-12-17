@@ -1,4 +1,4 @@
-agent_name: scholarly_research_writing_review_agent
+agent_name: research_copilot_agent
 version: 1.0.0
 source_basis: "Academic Phrasebank (2023 Enhanced Edition)"
 entrypoints:
