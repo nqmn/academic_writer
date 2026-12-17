@@ -8,14 +8,14 @@ Route natural-language requests to the right writing, research, review, and meth
 
 <p>
   <img src="https://img.shields.io/badge/Agent_Skill-research--copilot-412991?style=for-the-badge" alt="Research Copilot Agent Skill" />
-  <img src="https://img.shields.io/badge/Quality-Q1_WoS_Readiness-1F4D3A?style=for-the-badge" alt="Q1 WoS readiness target" />
+  <img src="https://img.shields.io/badge/Quality-Research_Controls-1F4D3A?style=for-the-badge" alt="Q1 WoS readiness target" />
   <img src="https://img.shields.io/badge/Review-Kitchenham_%7C_PRISMA_%7C_SEGRESS-0F766E?style=for-the-badge" alt="Systematic review guidance" />
   <img src="https://img.shields.io/badge/Analysis-Bibliometrics-2563EB?style=for-the-badge" alt="Bibliometric analysis" />
   <img src="https://img.shields.io/badge/License-Apache_2.0-64748B?style=for-the-badge&logo=apache&logoColor=white" alt="Apache 2.0 license" />
 </p>
 
 <p>
-  <a href="https://github.com/nqmn/research-copilot/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
+  <a href="https://github.com/nqmn/research-copilot/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/Plugin_Package-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build Research Copilot packages" /></a>
   <a href="https://github.com/nqmn/research-copilot/tree/main/packages/scholarly-research-writing-review"><img src="https://img.shields.io/badge/Packaged_Skill-View_Package-475569?style=for-the-badge&logo=github&logoColor=white" alt="View packaged skill" /></a>
 </p>
 
