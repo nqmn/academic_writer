@@ -15,7 +15,7 @@ Route natural-language requests to the right writing, research, review, and meth
 </p>
 
 <p>
-  <a href="https://github.com/nqmn/academic_writer/actions/workflows/build-scholarly-research-assistant-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
+  <a href="https://github.com/nqmn/academic_writer/actions/workflows/build-academic-writer-skill.yml"><img src="https://img.shields.io/badge/ChatGPT_Skill-Build_Workflow-412991?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build ChatGPT Skill" /></a>
   <a href="https://github.com/nqmn/academic_writer/tree/main/packages/scholarly-research-writing-review"><img src="https://img.shields.io/badge/Packaged_Skill-View_Package-475569?style=for-the-badge&logo=github&logoColor=white" alt="View packaged skill" /></a>
 </p>
 
@@ -60,6 +60,10 @@ flowchart TD
 | **Systematic reviews** | Design and support SLR, SMS and tertiary-study workflows with explicit evidence and execution tracking. |
 | **Bibliometrics** | Plan and interpret performance analysis, citation networks, co-citation, bibliographic coupling and keyword co-occurrence. |
 | **Manuscript review** | Diagnose weaknesses, assess Q1 readiness, plan revisions and prepare reviewer responses. |
+| **Research intelligence** | Design traceable search strategies, formulate research questions, map claims to sources and preserve contradictory evidence. |
+| **Statistical intelligence** | Interpret estimates and uncertainty, assess assumptions, and evaluate machine-learning leakage, metrics and robustness. |
+| **Citation integrity** | Reconcile in-text citations and references, verify metadata when accessible, and audit claim-level source support. |
+| **Reviewer panel** | Simulate relevant editorial, methodological, statistical, domain and reproducibility perspectives with traceable findings. |
 
 ---
 
@@ -107,6 +111,10 @@ flowchart TD
     </td>
   </tr>
 </table>
+
+### Research and evidence integrity
+
+The assistant distinguishes proposed search plans from executed database searches, and separates internal bibliography consistency from external metadata verification and substantive claim support. Statistical reporting includes uncertainty and effect-size interpretation, with explicit leakage checks for machine-learning experiments. Reviewer-panel output is a structured diagnostic simulation, not a substitute for actual peer review.
 
 ### Writing and review coverage
 
