@@ -170,6 +170,7 @@ selection_rules:
       - standards/writing_quality_gates.md
       - phrases/conclusion.yml
       - rhetorical_moves/contribution_framing.md
+special_modes:
   research_discovery:
     additional_modules:
       - research_intelligence/source_discovery.md
@@ -191,7 +192,6 @@ selection_rules:
     additional_modules:
       - workflows/reviewer_panel.md
       - workflows/reviewer_panel_compliance_gates.md
-  special_modes:
   presentation:
     additional_modules:
       - standards/writing_quality_gates.md
