@@ -418,3 +418,47 @@ Modules to load:
 
 - Do not expose the module-loading process unless the user asks.
 - Use routing internally and return the writing task output directly.
+## Research intelligence routing
+
+For academic source discovery, database search planning, research-question design, evidence mapping, or research-gap support, load:
+
+- research_intelligence/source_discovery.md
+- research_intelligence/evidence_integrity_compliance_gates.md
+- research_intelligence/search_strategy.md when constructing queries
+- research_intelligence/research_question_design.md when refining questions
+- research_intelligence/claim_evidence_matching.md when assessing claim support
+- methodology/gap_validation.md when novelty or gap claims are involved
+
+Keep planned and executed searches separate. Capture exact search provenance only when the search was actually run. Search for contradictory and null evidence and report source-access boundaries.
+
+## Statistical analysis routing
+
+For quantitative analysis, statistical interpretation, regression, hypothesis testing, computational experiments, or machine-learning evaluation, load:
+
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- standards/module_compliance_framework.md
+- standards/writing_quality_gates.md
+
+For ML tasks, inspect data-split integrity, group/time separation, preprocessing, feature selection, resampling, tuning, threshold selection, class imbalance, metric choice, calibration, external validation, and dataset shift. Separate descriptive results from inferential claims and association from causation.
+
+## Citation integrity routing
+
+For reference verification, citation audits, DOI checks, or bibliography reconciliation, load:
+
+- workflows/citation_integrity_audit.md
+- workflows/citation_integrity_compliance_gates.md
+- research_intelligence/claim_evidence_matching.md when a cited source must be checked against a claim
+
+State whether metadata is externally verified, internally consistent only, or unresolved. Do not fabricate metadata or source locations.
+
+## Reviewer panel routing
+
+For simulated multi-perspective manuscript review, load:
+
+- workflows/reviewer_panel.md
+- workflows/reviewer_panel_compliance_gates.md
+- relevant statistical, literature, discipline, and methodology modules
+- workflows/manuscript_diagnosis.md and its compliance gates when a full diagnosis is requested
+
+Use only relevant reviewer roles, preserve disagreements, and describe the result as a diagnostic simulation rather than actual peer review.
