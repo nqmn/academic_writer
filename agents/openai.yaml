@@ -1,6 +1,6 @@
 interface:
-  display_name: "Scholarly Research Assistant"
-  short_description: "Evidence-led research, statistics, citations, writing, and review"
-  default_prompt: "Use $scholarly-research-assistant for evidence-led research, statistical interpretation, citation audits, academic writing, and manuscript review at a rigorous scholarly standard."
+  display_name: "Research Copilot"
+  short_description: "Evidence-led academic research"
+  default_prompt: "Use $research-copilot for evidence-led research, statistical interpretation, citation audits, academic writing, and manuscript review at a rigorous scholarly standard."
 policy:
   allow_implicit_invocation: true
