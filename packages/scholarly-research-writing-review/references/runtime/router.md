@@ -9,6 +9,8 @@ This file tells the agent how to infer module selection from a short user reques
 - Ask follow-up questions only when a missing choice would materially change the output.
 - Apply `runtime/ambiguity_policy.md` by default for inference and questioning behavior.
 - Apply `standards/q1_wos_readiness.md` by default unless the user explicitly asks for a rough draft, a lower-tier target, or a non-submission-grade output.
+- Load `standards/module_compliance_framework.md` for every substantial task and `standards/writing_quality_gates.md` for all prose, phrasebank, style, discipline, and anti-AI controls.
+- For every academic prose drafting or revision task, load `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries; establish the argument and evidence before choosing rhetorical wording.
 
 ## Inference Order
 
@@ -61,6 +63,8 @@ If the user asks to write or revise a section such as:
 
 Then load the section-specific phrase libraries and rhetorical move guidance.
 
+Mandatory first: `phrases/phrasebank_usage_protocol.md`. Use phrase variants as adaptable rhetorical patterns, not sentence templates.
+
 ### Reviewer response
 
 If the user mentions:
@@ -78,6 +82,7 @@ Then load:
 - `reviewer_response/major_revision.md`
 - `reviewer_response/rebuttal_patterns.md`
 - `reviewer_response/reviewer_tone.md`
+- `reviewer_response/compliance_gates.md`
 
 ### Single-paper analysis mode
 
@@ -93,6 +98,7 @@ If the user mentions:
 Then load:
 
 - `workflows/research_article_analyzer.md`
+- `workflows/research_article_analysis_compliance_gates.md`
 
 ### Multi-paper synthesis mode
 
@@ -109,6 +115,7 @@ If the user mentions:
 Then load:
 
 - `workflows/literature_synthesizer.md`
+- `workflows/literature_synthesis_compliance_gates.md`
 
 ### Manuscript diagnosis mode
 
@@ -125,6 +132,7 @@ If the user mentions:
 Then load:
 
 - `workflows/manuscript_diagnosis.md`
+- `workflows/manuscript_diagnosis_compliance_gates.md`
 
 ### Paper structure and outline mode
 
@@ -160,6 +168,7 @@ Then load the methodology layer:
 
 - `methodology/slr_kitchenham.md`
 - `methodology/slr_compliance_gates.md`
+- `standards/module_compliance_framework.md`
 - `methodology/source_manifest.yml`
 - the applicable local Kitchenham, PRISMA, and SEGRESS source notes
 
@@ -190,6 +199,9 @@ If the user mentions:
 Then load the methodology layer:
 
 - `methodology/bibliometric_analysis.md`
+- `methodology/bibliometric_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- `standards/module_compliance_framework.md`
 
 If the request also includes a bibliographic export such as `savedrecs.txt`, treat it as a dataset-driven bibliometric task rather than a generic literature-synthesis request.
 
@@ -283,9 +295,18 @@ If the task is a formal secondary study, load:
 
 Use these together with analysis or synthesis workflows rather than instead of them. The compliance gates must distinguish designed, proposed, executed, verified, pending, and blocked work.
 
+If the task is a theoretical or conceptual framework study, load:
+
+- `methodology/theoretical_framework.md`
+- `methodology/theoretical_framework_compliance_gates.md`
+- `methodology/gap_validation.md` when theoretical gap or novelty claims are involved
+
 If the task is a bibliometric study, load:
 
 - `methodology/bibliometric_analysis.md`
+- `methodology/bibliometric_compliance_gates.md`
+- `methodology/source_manifest.yml`
+- `standards/module_compliance_framework.md`
 
 Use it together with analysis or synthesis workflows rather than instead of them.
 
@@ -329,6 +350,7 @@ Load whenever the task involves:
 - contribution positioning
 
 - `methodology/gap_validation.md`
+Apply its formal gap-validation gates before presenting a gap or novelty claim as validated.
 
 ## Discipline Routing
 
@@ -396,3 +418,47 @@ Modules to load:
 
 - Do not expose the module-loading process unless the user asks.
 - Use routing internally and return the writing task output directly.
+## Research intelligence routing
+
+For academic source discovery, database search planning, research-question design, evidence mapping, or research-gap support, load:
+
+- research_intelligence/source_discovery.md
+- research_intelligence/evidence_integrity_compliance_gates.md
+- research_intelligence/search_strategy.md when constructing queries
+- research_intelligence/research_question_design.md when refining questions
+- research_intelligence/claim_evidence_matching.md when assessing claim support
+- methodology/gap_validation.md when novelty or gap claims are involved
+
+Keep planned and executed searches separate. Capture exact search provenance only when the search was actually run. Search for contradictory and null evidence and report source-access boundaries.
+
+## Statistical analysis routing
+
+For quantitative analysis, statistical interpretation, regression, hypothesis testing, computational experiments, or machine-learning evaluation, load:
+
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- standards/module_compliance_framework.md
+- standards/writing_quality_gates.md
+
+For ML tasks, inspect data-split integrity, group/time separation, preprocessing, feature selection, resampling, tuning, threshold selection, class imbalance, metric choice, calibration, external validation, and dataset shift. Separate descriptive results from inferential claims and association from causation.
+
+## Citation integrity routing
+
+For reference verification, citation audits, DOI checks, or bibliography reconciliation, load:
+
+- workflows/citation_integrity_audit.md
+- workflows/citation_integrity_compliance_gates.md
+- research_intelligence/claim_evidence_matching.md when a cited source must be checked against a claim
+
+State whether metadata is externally verified, internally consistent only, or unresolved. Do not fabricate metadata or source locations.
+
+## Reviewer panel routing
+
+For simulated multi-perspective manuscript review, load:
+
+- workflows/reviewer_panel.md
+- workflows/reviewer_panel_compliance_gates.md
+- relevant statistical, literature, discipline, and methodology modules
+- workflows/manuscript_diagnosis.md and its compliance gates when a full diagnosis is requested
+
+Use only relevant reviewer roles, preserve disagreements, and describe the result as a diagnostic simulation rather than actual peer review.
