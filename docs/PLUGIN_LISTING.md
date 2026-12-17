@@ -20,7 +20,7 @@ Research Copilot supports the academic research lifecycle, from research-questio
 
 ## Publisher
 
-The current manifest uses **Mohd Adil Mokti** as the provisional individual publisher identity. Before submission, this must match the individual or business identity verified in the OpenAI Platform Dashboard. If publishing through a company or institution, update the author and developer metadata accordingly.
+The current manifest uses **Mohd Adil Mokti** as the provisional individual publisher identity. Confirm this name against the verified identity in the OpenAI Platform Dashboard before uploading; change it if publishing under a business or institution. Before submission, this must match the individual or business identity verified in the OpenAI Platform Dashboard. If publishing through a company or institution, update the author and developer metadata accordingly.
 
 ## Release scope
 
