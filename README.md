@@ -475,3 +475,8 @@ Distributed under the [Apache License 2.0](LICENSE).
 <sub>An independent scholarly writing and review framework. Not an official Academic Phrasebank product.</sub>
 
 </div>
+
+
+### GitHub Actions artifact retention
+
+Temporary build and packaging artifacts are retained for one day. They are intended for immediate CI inspection and download, not long-term distribution; published packages should be obtained from the repository's release or documented installation channel. The approved 2026-12-17 cleanup removed 11 completed-run artifacts (1.85 MiB), skipped active/unknown runs, and verified a zero-artifact inventory.
