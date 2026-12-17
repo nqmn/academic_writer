@@ -1,0 +1,20 @@
+{
+  "name": "nqmn-research-plugins",
+  "interface": {
+    "displayName": "NQMN Research Plugins"
+  },
+  "plugins": [
+    {
+      "name": "research-copilot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/research-copilot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
