@@ -51,7 +51,7 @@ $requiredFiles = @(
     "references/workflows/citation_integrity_audit.md",
     "references/workflows/citation_integrity_compliance_gates.md",
     "references/workflows/reviewer_panel.md",
-    "references/workflows/reviewer_panel_compliance_gates.md"
+    "references/workflows/reviewer_panel_compliance_gates.md",
     "references/standards/module_compliance_framework.md",
     "references/standards/writing_quality_gates.md",
     "references/phrases/phrasebank_usage_protocol.md",
