@@ -93,6 +93,12 @@ Every module family in the repository must be covered by at least one gate. Help
 | Manuscript diagnosis and Q1 readiness assessment | workflows/manuscript_diagnosis_compliance_gates.md, q1_wos_readiness.md |
 | Reviewer responses and rebuttals | reviewer_response/compliance_gates.md |
 | Paper structure and presentation outputs | standards/writing_quality_gates.md and the applicable genre-specific module |
+| Source discovery, search strategy, and research-question design | research_intelligence/evidence_integrity_compliance_gates.md |
+| Claim-to-source matching and evidence coverage | research_intelligence/evidence_integrity_compliance_gates.md; methodology/gap_validation.md when novelty is claimed |
+| Statistical inference, quantitative reporting, and regression | methodology/statistical_compliance_gates.md |
+| Machine-learning and computational model evaluation | methodology/statistical_compliance_gates.md; disciplines/engineering.md where relevant |
+| Citation and bibliography integrity audits | workflows/citation_integrity_compliance_gates.md |
+| Multi-perspective reviewer-panel simulations | workflows/reviewer_panel_compliance_gates.md; manuscript-diagnosis gates where a full diagnosis is requested |
 
 ## Application and reporting rules
 

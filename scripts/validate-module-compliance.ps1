@@ -9,6 +9,10 @@ $packageRoot = Join-Path (Join-Path $repoRoot "packages") "scholarly-research-wr
 $referencesRoot = Join-Path $packageRoot "references"
 
 $requiredGates = @(
+    "research_intelligence/evidence_integrity_compliance_gates.md",
+    "methodology/statistical_compliance_gates.md",
+    "workflows/citation_integrity_compliance_gates.md",
+    "workflows/reviewer_panel_compliance_gates.md",
     "standards/module_compliance_framework.md",
     "standards/writing_quality_gates.md",
     "methodology/slr_compliance_gates.md",
@@ -20,6 +24,43 @@ $requiredGates = @(
     "workflows/manuscript_diagnosis_compliance_gates.md",
     "reviewer_response/compliance_gates.md"
 )
+
+$requiredModules = @(
+    "research_intelligence/source_discovery.md",
+    "research_intelligence/search_strategy.md",
+    "research_intelligence/claim_evidence_matching.md",
+    "research_intelligence/research_question_design.md",
+    "methodology/statistical_analysis.md",
+    "workflows/statistical_results_interpreter.md",
+    "workflows/citation_integrity_audit.md",
+    "workflows/reviewer_panel.md"
+)
+foreach ($relativePath in $requiredModules) {
+    $sourcePath = Join-Path $repoRoot $relativePath
+    $packagePath = Join-Path $referencesRoot $relativePath
+    if (-not (Test-Path -LiteralPath $sourcePath)) {
+        throw "Source specialist module is missing: $relativePath"
+    }
+    if (-not (Test-Path -LiteralPath $packagePath)) {
+        throw "Packaged specialist module is missing after sync: references/$relativePath"
+    }
+}
+
+$workflowPath = Join-Path $repoRoot ".github/workflows/build-academic-writer-skill.yml"
+$workflowText = Get-Content -LiteralPath $workflowPath -Raw
+$readmeText = Get-Content -LiteralPath (Join-Path $repoRoot "README.md") -Raw
+if (-not $workflowText.Contains(".github/workflows/build-academic-writer-skill.yml")) {
+    throw "Build workflow path filter does not reference its actual filename."
+}
+if (-not $workflowText.Contains("research_intelligence/**")) {
+    throw "Build workflow does not trigger for research_intelligence changes."
+}
+if (-not $workflowText.Contains("pull_request:")) {
+    throw "Build workflow must validate pull requests targeting main."
+}
+if (-not $readmeText.Contains("actions/workflows/build-academic-writer-skill.yml")) {
+    throw "README build badge or workflow link does not match the actual workflow filename."
+}
 
 foreach ($relativePath in $requiredGates) {
     $sourcePath = Join-Path $repoRoot $relativePath
@@ -85,7 +126,7 @@ foreach ($sourceId in @("donthu_bibliometric_2021", "ozturk_bibliometric_design_
     }
 }
 
-foreach ($caseId in 27..36) {
+foreach ($caseId in 27..41) {
     if (-not $tests.Contains(("## Case {0}:" -f $caseId))) {
         throw "Compliance test case is missing: Case $caseId"
     }
@@ -114,7 +155,13 @@ $requiredCoverageRows = @(
     "Bibliometric analysis and science mapping",
     "Manuscript diagnosis and Q1 readiness assessment",
     "Reviewer responses and rebuttals",
-    "Paper structure and presentation outputs"
+    "Paper structure and presentation outputs",
+    "Source discovery, search strategy, and research-question design",
+    "Claim-to-source matching and evidence coverage",
+    "Statistical inference, quantitative reporting, and regression",
+    "Machine-learning and computational model evaluation",
+    "Citation and bibliography integrity audits",
+    "Multi-perspective reviewer-panel simulations"
 )
 foreach ($coverageRow in $requiredCoverageRows) {
     if (-not $framework.Contains($coverageRow)) {

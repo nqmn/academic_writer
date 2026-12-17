@@ -1,0 +1,60 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "research-copilot",
+  "version": "0.1.0",
+  "description": "Evidence-led academic research workflows for research planning, literature synthesis, statistical interpretation, citation integrity, and manuscript development.",
+  "author": {
+    "name": "Mohd Adil Mokti",
+    "url": "https://github.com/nqmn"
+  },
+  "homepage": "https://github.com/nqmn/research-copilot",
+  "repository": "https://github.com/nqmn/research-copilot",
+  "license": "Apache-2.0",
+  "keywords": [
+    "academic research",
+    "research methodology",
+    "literature review",
+    "systematic review",
+    "research synthesis",
+    "statistical analysis",
+    "citation integrity",
+    "manuscript review",
+    "academic writing",
+    "bibliometrics"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/research-copilot/SKILL.md",
+      "interface": {
+        "displayName": "Research Copilot",
+        "shortDescription": "Evidence-led academic research",
+        "longDescription": "Research Copilot supports the academic research lifecycle, from research-question design and literature-search planning to evidence synthesis, systematic-review methods, statistical interpretation, citation audits, manuscript drafting, and structured reviewer-style critique. It distinguishes proposed work from searches or analyses actually executed, identifies unsupported claims and methodological risks, and explains uncertainty and limitations. It is a research-support tool, not a substitute for expert judgement, source verification, institutional research-integrity requirements, or actual journal peer review. It does not guarantee publication or journal acceptance.",
+        "developerName": "Mohd Adil Mokti",
+        "category": "Productivity",
+        "capabilities": [
+          "Research planning",
+          "Literature synthesis",
+          "Systematic review support",
+          "Statistical interpretation",
+          "Citation integrity",
+          "Manuscript drafting and review"
+        ],
+        "websiteURL": "https://github.com/nqmn/research-copilot",
+        "supportURL": "https://github.com/nqmn/research-copilot/issues",
+        "privacyPolicyURL": "https://github.com/nqmn/research-copilot/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/nqmn/research-copilot/blob/main/TERMS.md",
+        "defaultPrompt": [
+          "Help me refine my research question and align its objectives and methods.",
+          "Synthesize these papers and identify agreements, contradictions, and research gaps.",
+          "Review my manuscript for methodological, statistical, and citation weaknesses."
+        ],
+        "brandColor": "#1E3A5F",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "publication": {
+        "release_notes": "Initial skills-only Research Copilot package with research intelligence, statistical integrity, citation auditing, systematic-review support, academic writing, and manuscript review workflows."
+      }
+    }
+  }
+}

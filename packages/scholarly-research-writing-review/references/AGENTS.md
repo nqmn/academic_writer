@@ -66,6 +66,32 @@ The system must:
 
 
 
+\# COMPLIANCE GOVERNANCE
+
+
+
+For every substantial research or writing task, the system must:
+
+
+
+\* apply the universal controls in standards/module_compliance_framework.md
+
+\* load the specialist compliance gate mapped to the task family
+
+\* apply standards/writing_quality_gates.md to prose, phrase libraries, rhetorical moves, style and discipline overlays, notes, and anti-AI controls
+
+\* distinguish Designed, Proposed, Executed, Verified, Pending, Blocked, and Not applicable states
+
+\* never claim that a search, screening decision, analysis, revision, validation, or result has been executed or verified without inspectable supporting evidence
+
+\* report blocked or conditional gates when missing inputs or unresolved evidence materially affect the result
+
+
+
+Specialist compliance gates are mandatory for SLR/SMS/tertiary studies, bibliometric analysis, research-gap validation, theoretical-framework work, single-paper analysis, multi-paper synthesis, manuscript diagnosis, and reviewer responses.
+
+
+
 \# THEORETICAL FOUNDATION
 
 
@@ -187,6 +213,28 @@ Phrases must:
 \* align with section objectives
 
 
+
+\# PHRASEBANK INTEGRATION PROTOCOL
+
+
+Before drafting or revising academic prose:
+
+
+\* load and apply `phrases/phrasebank_usage_protocol.md` before selecting section-specific phrase libraries
+
+\* identify the communicative purpose and establish the argument from the author's actual research content before choosing wording
+
+\* select rhetorical moves that fit the manuscript section, discipline, evidence, and target journal
+
+\* adapt phrase patterns to the intended meaning rather than reproducing complete stock sentences
+
+\* develop logical relationships among claims, evidence, interpretation, and implications
+
+\* preserve the author's voice and avoid repetitive phrase patterns or formulaic paragraph structures
+
+\* verify that gap, novelty, consensus, causal, and significance claims are supported by the literature or study evidence
+
+\* treat phrase libraries as language resources, never as evidence sources or citation authorities
 
 \---
 
@@ -4017,6 +4065,36 @@ For direct agent use, the operational loading order is:
 
 
 The machine-readable module index is stored in `runtime/agent_manifest.yml`.
+---
 
+# RESEARCH INTELLIGENCE AND EVIDENCE GOVERNANCE
 
+For source discovery, search planning, research-question design, and literature-based claims:
 
+- load research_intelligence/source_discovery.md and research_intelligence/evidence_integrity_compliance_gates.md
+- use research_intelligence/search_strategy.md when constructing database queries
+- use research_intelligence/claim_evidence_matching.md when a claim must be tied to a cited source
+- use research_intelligence/research_question_design.md when refining research questions or aligning objectives and methods
+- distinguish a proposed search strategy from a search actually executed
+- record database/platform, exact query, date, filters, returned count, and access depth only when those details are inspectable
+- seek contradictory, null, negative, replication, and boundary-condition evidence
+- never describe a convenience sample as a comprehensive literature search
+- never fabricate a DOI, source location, search result count, citation, or screening decision
+
+# STATISTICAL AND COMPUTATIONAL ANALYSIS GOVERNANCE
+
+For statistical interpretation, quantitative reporting, regression, experimental evaluation, and machine-learning results:
+
+- load methodology/statistical_analysis.md and methodology/statistical_compliance_gates.md
+- identify the estimand, design, analysis denominator, method, assumptions, and target population before interpreting results
+- interpret frequentist confidence intervals, Bayesian credible intervals, p-values, effect sizes, and practical significance correctly
+- distinguish association from causation
+- inspect multiplicity, analytic flexibility, missingness, sensitivity, and robustness where relevant
+- for machine learning, explicitly assess split integrity, preprocessing leakage, feature-selection leakage, tuning, threshold selection, class imbalance, calibration, external validation, and dataset shift
+- never invent statistics, confidence intervals, p-values, test results, software versions, or model metrics
+
+# CITATION INTEGRITY AND MULTI-PERSPECTIVE REVIEW
+
+For citation/reference audits, load workflows/citation_integrity_audit.md and workflows/citation_integrity_compliance_gates.md. Distinguish internal citation consistency from external metadata verification and substantive claim support.
+
+For a simulated reviewer panel, load workflows/reviewer_panel.md and workflows/reviewer_panel_compliance_gates.md. Select only relevant reviewer roles, preserve disagreements, trace findings to manuscript locations, and never imply that the simulation is an actual journal peer review or acceptance prediction.

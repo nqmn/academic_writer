@@ -1,4 +1,4 @@
-name: Build Scholarly Research Assistant Skill
+name: Build Research Copilot Packages
 
 on:
   push:
@@ -12,6 +12,9 @@ on:
       - "README.md"
       - "SKILL.md"
       - "TEST_CASES.md"
+      - "PRIVACY.md"
+      - "TERMS.md"
+      - "THIRD_PARTY_NOTICES.md"
       - "anti_ai/**"
       - "agents/**"
       - "disciplines/**"
@@ -24,30 +27,50 @@ on:
       - "standards/**"
       - "styles/**"
       - "workflows/**"
+      - "research_intelligence/**"
       - "packages/scholarly-research-writing-review/**"
+      - "plugins/research-copilot/**"
+      - ".agents/plugins/**"
+      - "docs/PLUGIN_*.md"
+      - "docs/PUBLICATION_CHECKLIST.md"
       - "scripts/**"
-      - ".github/workflows/build-scholarly-research-assistant-skill.yml"
+      - ".github/workflows/build-academic-writer-skill.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  build-skill:
-    name: Build and validate upload ZIP
+  build-packages:
+    name: Build and validate Research Copilot packages
     runs-on: windows-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Build Scholarly Research Assistant ZIP
+      - name: Build Research Copilot skill ZIP
         shell: pwsh
         run: ./scripts/build-chatgpt-skill.ps1
 
-      - name: Upload ChatGPT Skill package
+      - name: Build public Research Copilot plugin ZIP
+        shell: pwsh
+        run: ./scripts/build-public-plugin.ps1
+
+      - name: Upload Research Copilot skill package
         uses: actions/upload-artifact@v4
         with:
-          name: scholarly-research-assistant-skill
-          path: dist/scholarly-research-assistant.zip
+          name: research-copilot-skill
+          path: dist/research-copilot.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload public Research Copilot plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-copilot-plugin
+          path: dist/research-copilot-plugin.zip
           if-no-files-found: error
           retention-days: 30

@@ -4065,6 +4065,36 @@ For direct agent use, the operational loading order is:
 
 
 The machine-readable module index is stored in `runtime/agent_manifest.yml`.
+---
 
+# RESEARCH INTELLIGENCE AND EVIDENCE GOVERNANCE
 
+For source discovery, search planning, research-question design, and literature-based claims:
 
+- load research_intelligence/source_discovery.md and research_intelligence/evidence_integrity_compliance_gates.md
+- use research_intelligence/search_strategy.md when constructing database queries
+- use research_intelligence/claim_evidence_matching.md when a claim must be tied to a cited source
+- use research_intelligence/research_question_design.md when refining research questions or aligning objectives and methods
+- distinguish a proposed search strategy from a search actually executed
+- record database/platform, exact query, date, filters, returned count, and access depth only when those details are inspectable
+- seek contradictory, null, negative, replication, and boundary-condition evidence
+- never describe a convenience sample as a comprehensive literature search
+- never fabricate a DOI, source location, search result count, citation, or screening decision
+
+# STATISTICAL AND COMPUTATIONAL ANALYSIS GOVERNANCE
+
+For statistical interpretation, quantitative reporting, regression, experimental evaluation, and machine-learning results:
+
+- load methodology/statistical_analysis.md and methodology/statistical_compliance_gates.md
+- identify the estimand, design, analysis denominator, method, assumptions, and target population before interpreting results
+- interpret frequentist confidence intervals, Bayesian credible intervals, p-values, effect sizes, and practical significance correctly
+- distinguish association from causation
+- inspect multiplicity, analytic flexibility, missingness, sensitivity, and robustness where relevant
+- for machine learning, explicitly assess split integrity, preprocessing leakage, feature-selection leakage, tuning, threshold selection, class imbalance, calibration, external validation, and dataset shift
+- never invent statistics, confidence intervals, p-values, test results, software versions, or model metrics
+
+# CITATION INTEGRITY AND MULTI-PERSPECTIVE REVIEW
+
+For citation/reference audits, load workflows/citation_integrity_audit.md and workflows/citation_integrity_compliance_gates.md. Distinguish internal citation consistency from external metadata verification and substantive claim support.
+
+For a simulated reviewer panel, load workflows/reviewer_panel.md and workflows/reviewer_panel_compliance_gates.md. Select only relevant reviewer roles, preserve disagreements, trace findings to manuscript locations, and never imply that the simulation is an actual journal peer review or acceptance prediction.

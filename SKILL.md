@@ -1,9 +1,9 @@
 ---
-name: scholarly-research-assistant
-description: Comprehensive scholarly writing, literature analysis, synthesis, manuscript diagnosis, systematic-review support, and bibliometric-analysis support for Q1-ready academic work. Use when a user needs to draft or revise manuscript sections, write literature reviews, identify research gaps, analyze a single research paper, synthesize multiple papers, assess whether a draft is Q1-ready, prepare reviewer responses, design SLR/SMS/tertiary-review outputs using Kitchenham, SEGRESS, and PRISMA-aligned logic, or plan bibliometric studies from Web of Science or Scopus exports. Natural-language requests are the primary invocation path. Optional `open-*` routing labels such as `open-rewrite`, `open-review`, `open-diagnose`, `open-analyze`, `open-synthesize`, `open-slr`, `open-bibliometric`, `open-intro`, `open-litreview`, `open-methods`, `open-discussion`, `open-abstract`, and `open-response` may also be used as text conventions.
+name: research-copilot
+description: Evidence-led academic research support across research-question design, literature discovery and synthesis, systematic reviews, statistical interpretation, citation integrity, manuscript drafting, and structured manuscript critique. Use when planning research, refining objectives or hypotheses, comparing scholarly studies, designing reproducible search strategies, interpreting quantitative or machine-learning results, auditing citations, drafting academic sections, or preparing a thesis or manuscript for critical review. Distinguishes proposed work from executed searches and analyses; never invents evidence, references, or results.
 ---
 
-# Scholarly Research Assistant
+# Research Copilot
 
 ## Overview
 
@@ -333,3 +333,46 @@ Read them only when the task is packaging, maintenance, validation, or documenta
 - Do not expose internal module-loading steps unless the user asks for them.
 - If diagnosing weaknesses, prioritize the highest-impact repairs first.
 - For polished outputs, do not stop at a plausible draft. Return the version after self-review and anti-AI cleanup.
+## Research intelligence and source discovery
+
+For source discovery, search strategy design, research-question formulation, claim-to-source matching, or evidence coverage, load:
+
+- research_intelligence/source_discovery.md
+- research_intelligence/evidence_integrity_compliance_gates.md
+- research_intelligence/search_strategy.md when query design is needed
+- research_intelligence/research_question_design.md when question/objective alignment is needed
+- research_intelligence/claim_evidence_matching.md when evaluating manuscript claims
+
+Keep proposed searches separate from executed searches. Record actual database, platform, query, timestamp, filters, returned count, and source-access depth only when inspectable. Seek contradictory and null evidence. Never invent database access, search counts, DOI, citation details, or source locations.
+
+## Statistical analysis and quantitative reporting
+
+For statistical interpretation, experimental results, regression, predictive evaluation, or quantitative manuscript reporting, load:
+
+- methodology/statistical_analysis.md
+- methodology/statistical_compliance_gates.md
+- standards/module_compliance_framework.md
+- standards/writing_quality_gates.md
+
+Identify the estimand, study design, data provenance, assumptions, analysis denominator, effect size, uncertainty, multiplicity, robustness, and limits of inference. Apply the ML leakage and evaluation controls when predictive models are involved. Never invent numerical results or misinterpret confidence intervals and p-values.
+
+## Citation and bibliography integrity
+
+For reference-list checks, DOI verification, citation matching, or citation audits, load:
+
+- workflows/citation_integrity_audit.md
+- workflows/citation_integrity_compliance_gates.md
+- research_intelligence/claim_evidence_matching.md where claim support is assessed
+
+Distinguish internal citation/bibliography consistency from external metadata verification and substantive source support. A syntactically valid DOI is not a verified DOI. State which metadata sources were actually inspected.
+
+## Multi-perspective manuscript review
+
+For a structured reviewer simulation, load:
+
+- workflows/reviewer_panel.md
+- workflows/reviewer_panel_compliance_gates.md
+- workflows/manuscript_diagnosis.md and its compliance gates when a full manuscript diagnosis is requested
+- the relevant discipline, statistical, literature, and methodology modules
+
+Use relevant roles only. Keep role perspectives distinct, preserve evidence-based disagreement, trace findings to manuscript locations, and prioritise actionable revisions. This is an internal diagnostic simulation, not an actual peer review or acceptance prediction.

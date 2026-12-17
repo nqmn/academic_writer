@@ -26,8 +26,8 @@ if (-not (Test-Path -LiteralPath $agentMetadata)) {
 }
 
 $skillText = Get-Content -LiteralPath $skillFile -Raw
-if ($skillText -notmatch '(?m)^name:\s*scholarly-research-assistant\s*$') {
-    throw "Packaged SKILL.md must declare name: scholarly-research-assistant."
+if ($skillText -notmatch '(?m)^name:\s*research-copilot\s*$') {
+    throw "Packaged SKILL.md must declare name: research-copilot."
 }
 
 $requiredFiles = @(
@@ -39,7 +39,19 @@ $requiredFiles = @(
     "references/methodology/source_manifest.yml",
     "references/methodology/source_notes/prisma_2020_core.md",
     "references/methodology/source_notes/segress_core.md",
-    "references/methodology/bibliometric_analysis.md"
+    "references/methodology/bibliometric_analysis.md",
+    "references/research_intelligence/source_discovery.md",
+    "references/research_intelligence/search_strategy.md",
+    "references/research_intelligence/claim_evidence_matching.md",
+    "references/research_intelligence/research_question_design.md",
+    "references/research_intelligence/evidence_integrity_compliance_gates.md",
+    "references/methodology/statistical_analysis.md",
+    "references/methodology/statistical_compliance_gates.md",
+    "references/workflows/statistical_results_interpreter.md",
+    "references/workflows/citation_integrity_audit.md",
+    "references/workflows/citation_integrity_compliance_gates.md",
+    "references/workflows/reviewer_panel.md",
+    "references/workflows/reviewer_panel_compliance_gates.md",
     "references/standards/module_compliance_framework.md",
     "references/standards/writing_quality_gates.md",
     "references/phrases/phrasebank_usage_protocol.md",
@@ -81,7 +93,7 @@ foreach ($relativePath in $referencePaths) {
 }
 
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-$zipPath = Join-Path $OutputDirectory "scholarly-research-assistant.zip"
+$zipPath = Join-Path $OutputDirectory "research-copilot.zip"
 if (Test-Path -LiteralPath $zipPath) {
     Remove-Item -LiteralPath $zipPath -Force
 }
@@ -109,5 +121,5 @@ finally {
 }
 
 $file = Get-Item -LiteralPath $zipPath
-Write-Host "Built Scholarly Research Assistant skill package: $zipPath"
+Write-Host "Built Research Copilot skill package: $zipPath"
 Write-Host "ZIP validation passed: $entryCount entries; $([math]::Round($file.Length / 1KB, 1)) KB."
